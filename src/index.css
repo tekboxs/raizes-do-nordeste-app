@@ -668,12 +668,6 @@ svg {
 .capa-prato {
   position: absolute;
   inset: 0;
-  background: transparent !important;
-}
-.capa-prato svg {
-  width: 78%;
-  max-height: none;
-  transform: translate(-12%, -8%);
 }
 .capa-bilhete {
   position: absolute;
@@ -917,10 +911,7 @@ svg {
   height: 100%;
   min-height: 112px;
 }
-.item .ilustra svg {
-  width: 100%;
-  max-height: 100%;
-}
+
 .item-corpo {
   padding: 12px 16px;
   display: flex;
@@ -1026,14 +1017,16 @@ svg {
 
 /* ---------- Ilustração ---------- */
 .ilustra {
-  display: grid;
-  place-items: center;
+  display: block;
   position: relative;
+  overflow: hidden;
+  background: var(--elevado);
 }
-.ilustra svg {
-  width: 84%;
-  height: auto;
-  max-height: 92%;
+.ilustra img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ---------- Folha (modal) ---------- */
@@ -1589,8 +1582,7 @@ svg {
   width: 120px;
   margin: 0 auto 16px;
 }
-.vazio-arte svg {
-  width: 84%;
+.vazio-arte img {
   margin: 0;
 }
 .vazio p {

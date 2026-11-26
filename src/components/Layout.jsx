@@ -60,6 +60,7 @@ export default function Layout() {
           <Link to="/privacidade">Meus dados (LGPD)</Link>
           <Link to="/demo">Como testar</Link>
           <Link to="/totem">Modo totem</Link>
+          <Link to="/creditos">Créditos das fotos</Link>
         </p>
       </footer>
 

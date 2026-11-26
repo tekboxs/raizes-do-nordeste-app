@@ -14,6 +14,7 @@ import Fidelidade from './pages/Fidelidade'
 import Privacidade from './pages/Privacidade'
 import Politica from './pages/Politica'
 import Demo from './pages/Demo'
+import Creditos from './pages/Creditos'
 import Totem from './totem/Totem'
 
 function NaoEncontrado() {
@@ -45,6 +46,7 @@ export function Rotas() {
         <Route path="privacidade" element={<Privacidade />} />
         <Route path="politica" element={<Politica />} />
         <Route path="demo" element={<Demo />} />
+        <Route path="creditos" element={<Creditos />} />
         <Route path="*" element={<NaoEncontrado />} />
       </Route>
     </Routes>

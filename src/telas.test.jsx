@@ -5,6 +5,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { AppProvider } from './state/AppProvider'
 import { ESTADO_INICIAL } from './state/estado'
 import { Rotas } from './App'
+import creditos from './data/creditos-fotos.json'
 
 function abrir(rota, estado = {}) {
   return render(
@@ -50,5 +51,17 @@ describe('telas', () => {
     abrir('/carrinho', { unidadeId: 'recife-boa-viagem', carrinho: [{ linhaId: 'cafe-coado', itemId: 'cafe-coado', qtd: 1, obs: '' }] })
     await userEvent.click(screen.getByRole('button', { name: 'Ir para o pagamento' }))
     expect(screen.getByText('Informe seu nome.')).toBeInTheDocument()
+  })
+  it('créditos das fotos citam item, autor e licença de cada imagem', () => {
+    abrir('/creditos')
+    expect(screen.getByRole('heading', { name: 'Créditos das fotos' })).toBeInTheDocument()
+    const linhas = screen.getAllByRole('row').slice(1)
+    expect(linhas).toHaveLength(creditos.length)
+    expect(screen.getByRole('row', { name: /Baião de dois.*Zé Carlos Barretta.*CC BY 2.0/ })).toBeInTheDocument()
+  })
+
+  it('rodapé leva aos créditos das fotos', () => {
+    abrir('/')
+    expect(screen.getByRole('link', { name: 'Créditos das fotos' })).toHaveAttribute('href', '/creditos')
   })
 })
