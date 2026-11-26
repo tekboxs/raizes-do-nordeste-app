@@ -1,0 +1,148 @@
+// Cardápio único da franquia. Preços em centavos para evitar erro de arredondamento.
+// requerCozinhaCompleta: item que só sai em unidade com cozinha completa.
+// sazonal: 'junino' = só no período de São João (junho e julho).
+// variacoes: receita que muda levemente por estado (UF).
+export const CATEGORIAS = [
+  { id: 'tapiocas', nome: 'Tapiocas' },
+  { id: 'cuscuz', nome: 'Cuscuz' },
+  { id: 'pratos', nome: 'Pratos' },
+  { id: 'bolos', nome: 'Bolos e doces' },
+  { id: 'bebidas', nome: 'Bebidas' },
+  { id: 'juninos', nome: 'São João' },
+]
+
+export const ITENS = [
+  {
+    id: 'tapioca-coco',
+    nome: 'Tapioca de coco com leite condensado',
+    descricao: 'Goma fresca, coco ralado na hora e um fio de leite condensado.',
+    preco: 1400,
+    categoria: 'tapiocas',
+    tags: ['vegetariano', 'sem glúten'],
+  },
+  {
+    id: 'tapioca-carne-sol',
+    nome: 'Tapioca de carne de sol com queijo coalho',
+    descricao: 'Carne de sol desfiada na manteiga de garrafa com coalho tostado.',
+    preco: 2200,
+    categoria: 'tapiocas',
+    tags: ['sem glúten'],
+    variacoes: { CE: 'No Ceará vai com queijo coalho do Jaguaribe.' },
+  },
+  {
+    id: 'tapioca-queijo',
+    nome: 'Tapioca de queijo coalho',
+    descricao: 'Simples e certeira: goma e queijo coalho derretido.',
+    preco: 1200,
+    categoria: 'tapiocas',
+    tags: ['vegetariano', 'sem glúten'],
+  },
+  {
+    id: 'cuscuz-ovo',
+    nome: 'Cuscuz com ovo e manteiga de garrafa',
+    descricao: 'Cuscuz de flocão no vapor, ovo estrelado e manteiga de garrafa.',
+    preco: 1600,
+    categoria: 'cuscuz',
+    tags: ['vegetariano'],
+    variacoes: { CE: 'No Ceará é servido com nata.', SP: 'Em São Paulo sai com ovo mexido.' },
+  },
+  {
+    id: 'cuscuz-charque',
+    nome: 'Cuscuz recheado de charque',
+    descricao: 'Charque acebolada, queijo coalho e cheiro-verde.',
+    preco: 2400,
+    categoria: 'cuscuz',
+    tags: [],
+    requerCozinhaCompleta: true,
+  },
+  {
+    id: 'baiao-de-dois',
+    nome: 'Baião de dois',
+    descricao: 'Arroz, feijão-verde, queijo coalho e nata. Serve uma pessoa com fome.',
+    preco: 3200,
+    categoria: 'pratos',
+    tags: [],
+    requerCozinhaCompleta: true,
+  },
+  {
+    id: 'escondidinho-macaxeira',
+    nome: 'Escondidinho de macaxeira',
+    descricao: 'Purê de macaxeira gratinado sobre carne de sol.',
+    preco: 3400,
+    categoria: 'pratos',
+    tags: ['sem glúten'],
+    requerCozinhaCompleta: true,
+  },
+  {
+    id: 'bolo-macaxeira',
+    nome: 'Bolo de macaxeira',
+    descricao: 'Fatia generosa, úmido, com casquinha de coco.',
+    preco: 900,
+    categoria: 'bolos',
+    tags: ['vegetariano', 'sem glúten'],
+  },
+  {
+    id: 'bolo-rolo',
+    nome: 'Bolo de rolo',
+    descricao: 'Camadas finas de massa com goiabada, receita pernambucana.',
+    preco: 1000,
+    categoria: 'bolos',
+    tags: ['vegetariano'],
+  },
+  {
+    id: 'cafe-coado',
+    nome: 'Café coado na hora',
+    descricao: 'Café do sertão, coado no pano. Copo de 200 ml.',
+    preco: 600,
+    categoria: 'bebidas',
+    tags: ['vegano'],
+  },
+  {
+    id: 'suco-caja',
+    nome: 'Suco de cajá',
+    descricao: 'Polpa da fruta batida na hora. 400 ml.',
+    preco: 1100,
+    categoria: 'bebidas',
+    tags: ['vegano'],
+  },
+  {
+    id: 'suco-graviola',
+    nome: 'Suco de graviola',
+    descricao: 'Cremoso, com ou sem leite. 400 ml.',
+    preco: 1100,
+    categoria: 'bebidas',
+    tags: ['vegetariano'],
+  },
+  {
+    id: 'pamonha',
+    nome: 'Pamonha de milho verde',
+    descricao: 'Feita com milho da safra, na palha. Doce ou salgada.',
+    preco: 1300,
+    categoria: 'juninos',
+    tags: ['vegetariano', 'sem glúten'],
+    sazonal: 'junino',
+    requerCozinhaCompleta: true,
+  },
+  {
+    id: 'canjica',
+    nome: 'Canjica (mungunzá)',
+    descricao: 'Milho branco cozido no leite de coco com canela.',
+    preco: 1200,
+    categoria: 'juninos',
+    tags: ['vegetariano', 'sem glúten'],
+    sazonal: 'junino',
+  },
+  {
+    id: 'quentao',
+    nome: 'Quentão sem álcool',
+    descricao: 'Gengibre, cravo e canela. Esquenta a quadrilha.',
+    preco: 900,
+    categoria: 'juninos',
+    tags: ['vegano'],
+    sazonal: 'junino',
+  },
+]
+
+export function buscarItem(id) {
+  return ITENS.find((i) => i.id === id) ?? null
+}

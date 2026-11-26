@@ -1,0 +1,54 @@
+import { describe, it, expect } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
+import { AppProvider } from './state/AppProvider'
+import { ESTADO_INICIAL } from './state/estado'
+import { Rotas } from './App'
+
+function abrir(rota, estado = {}) {
+  return render(
+    <AppProvider estadoInicial={{ ...ESTADO_INICIAL, cookies: 'essenciais', ...estado }}>
+      <MemoryRouter initialEntries={[rota]}>
+        <Rotas />
+      </MemoryRouter>
+    </AppProvider>,
+  )
+}
+
+describe('telas', () => {
+  it('cadastro exige aceite dos termos e mostra erros de validação', async () => {
+    abrir('/cadastro')
+    await userEvent.click(screen.getByRole('button', { name: 'Criar conta' }))
+    expect(screen.getByText('Confira os campos marcados abaixo.')).toBeInTheDocument()
+    expect(screen.getByText(/é preciso aceitar os termos/)).toBeInTheDocument()
+    expect(screen.getByText('Informe seu nome.')).toBeInTheDocument()
+  })
+
+  it('consentimentos opcionais começam desmarcados e a data de nascimento só aparece com personalização', async () => {
+    abrir('/cadastro')
+    expect(screen.getByLabelText(/programa de fidelidade/)).not.toBeChecked()
+    expect(screen.queryByLabelText(/Data de nascimento/)).not.toBeInTheDocument()
+    await userEvent.click(screen.getByLabelText(/ofertas personalizadas/))
+    expect(screen.getByLabelText(/Data de nascimento/)).toBeInTheDocument()
+  })
+
+  it('quiosque mostra pratos de cozinha completa como indisponíveis', () => {
+    abrir('/cardapio', { unidadeId: 'sp-paulista' })
+    expect(screen.getByRole('button', { name: /Baião de dois.*Não é preparado nesta unidade/ })).toHaveAttribute('aria-disabled', 'true')
+  })
+
+  it('login com senha errada mostra mensagem genérica', async () => {
+    abrir('/entrar')
+    await userEvent.type(screen.getByLabelText('E-mail'), 'maria@exemplo.com')
+    await userEvent.type(screen.getByLabelText('Senha'), 'errada123')
+    await userEvent.click(screen.getByRole('button', { name: 'Entrar' }))
+    expect(await screen.findByText('E-mail ou senha incorretos.')).toBeInTheDocument()
+  })
+
+  it('sacola sem conta exige nome para chamada', async () => {
+    abrir('/carrinho', { unidadeId: 'recife-boa-viagem', carrinho: [{ linhaId: 'cafe-coado', itemId: 'cafe-coado', qtd: 1, obs: '' }] })
+    await userEvent.click(screen.getByRole('button', { name: 'Ir para o pagamento' }))
+    expect(screen.getByText('Informe seu nome.')).toBeInTheDocument()
+  })
+})

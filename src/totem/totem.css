@@ -1,0 +1,471 @@
+/* Canal TOTEM: tela de loja (vertical 1080x1920 ou horizontal), uso por toque, de pé, a ~60 cm.
+   Alvos de toque de 72px ou mais, texto maior, alto contraste (fundo tinta, cartões papel). */
+
+.totem {
+  min-height: 100vh;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+.totem h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+.totem-botao {
+  min-height: 72px;
+  font-size: 1.25rem;
+  padding: 14px 28px;
+}
+
+/* início (tela de atração) */
+.totem-inicio {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--terracota);
+  color: var(--papel);
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px var(--gutter);
+  text-align: center;
+  position: relative;
+}
+.totem-inicio h1 {
+  margin: 0;
+}
+.totem-inicio .bandeirinhas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+}
+.totem-selo {
+  width: 140px;
+  height: 140px;
+}
+.totem-chamada {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  animation: respirar 2.4s ease-in-out infinite;
+}
+@keyframes respirar {
+  50% {
+    opacity: 0.55;
+  }
+}
+.totem-vitrine {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: min(720px, 100%);
+}
+.totem-vitrine .ilustra {
+  aspect-ratio: 1;
+  border: 3px solid var(--tinta);
+  border-radius: var(--raio);
+  box-shadow: 5px 5px 0 var(--tinta);
+}
+.totem-rodape-inicio {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  max-width: 50ch;
+}
+
+/* topo com etapas */
+.totem-topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px var(--gutter);
+  border-bottom: 2px solid var(--tinta-2);
+}
+.totem-selo-p {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+.totem-passos {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.totem-passos li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--tinta-2);
+  color: var(--papel-2);
+  white-space: nowrap;
+}
+.totem-passos li.feito {
+  border-color: var(--mandacaru);
+  background: var(--mandacaru);
+  color: #fff;
+}
+.totem-passos li.atual {
+  border-color: var(--acafrao);
+  background: var(--acafrao);
+  color: var(--tinta);
+}
+.totem-cancelar {
+  min-height: 56px;
+  padding: 0 18px;
+  border: 2px solid var(--papel-2);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--papel);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.totem-corpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--gutter);
+}
+
+.totem-centro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+}
+.totem-escolhas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  width: min(900px, 100%);
+}
+.totem-escolha {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 3px solid var(--papel);
+  border-radius: var(--raio);
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+  cursor: pointer;
+  overflow: hidden;
+  min-height: 120px;
+  padding: 0;
+  box-shadow: 6px 6px 0 var(--terracota);
+  transition: transform 0.08s;
+}
+.totem-escolha:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 var(--terracota);
+}
+.totem-escolha .ilustra {
+  aspect-ratio: 4 / 3;
+  border-bottom: 3px solid var(--tinta);
+}
+.totem-escolha > span:last-child {
+  padding: 22px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+/* cardápio */
+.totem-cardapio {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+}
+.totem-categorias {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.totem-categorias button {
+  min-height: 64px;
+  padding: 0 22px;
+  border: 2px solid var(--papel-2);
+  border-radius: var(--raio);
+  background: transparent;
+  color: var(--papel);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.totem-categorias button.ativa {
+  background: var(--acafrao);
+  border-color: var(--acafrao);
+  color: var(--tinta);
+}
+.totem-itens {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  align-content: start;
+}
+.totem-item {
+  display: flex;
+  flex-direction: column;
+  border: 3px solid var(--papel);
+  border-radius: var(--raio);
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+}
+.totem-item .ilustra {
+  aspect-ratio: 4 / 3;
+  border-bottom: 3px solid var(--tinta);
+}
+.totem-item-nome {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  padding: 12px 14px 4px;
+  line-height: 1.15;
+}
+.totem-item-preco {
+  padding: 0 14px 14px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: auto;
+}
+.totem-item.indisponivel {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.totem-item.indisponivel .totem-item-preco {
+  font-size: 0.9rem;
+  color: var(--terracota-escuro);
+}
+.totem-barra {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px var(--gutter);
+  margin: 0 calc(var(--gutter) * -1) -20px;
+  background: var(--papel);
+  color: var(--tinta);
+  border-top: 3px solid var(--terracota);
+  font-size: 1.3rem;
+}
+
+/* painéis: revisão, identificação, pagamento */
+.totem-painel {
+  margin-block: auto !important;
+  width: min(860px, 100%);
+  margin: 0 auto;
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: var(--raio);
+  padding: 24px;
+  box-shadow: 8px 8px 0 var(--terracota);
+}
+.totem-linhas {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.totem-linhas li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 2px dashed var(--tinta-3);
+}
+.totem-linhas small {
+  display: block;
+  color: var(--tinta-2);
+}
+.totem-linhas .quantidade button {
+  width: 60px;
+  height: 60px;
+  font-size: 1.6rem;
+}
+.totem-valor {
+  font-weight: 700;
+  grid-column: 2;
+  text-align: right;
+}
+.totem-total {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--fonte-titulo);
+  font-size: 1.8rem;
+}
+.totem-acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.totem-painel .totem-escolha {
+  border-color: var(--tinta);
+  background: var(--papel-3);
+  box-shadow: 5px 5px 0 var(--tinta);
+  justify-content: center;
+}
+
+.totem-identificar {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+}
+.totem-identificar h1 {
+  margin: 0;
+}
+.totem-visor {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  letter-spacing: 0.04em;
+  border: 3px solid var(--tinta);
+  border-radius: var(--raio);
+  padding: 10px 24px;
+  min-width: min(420px, 100%);
+  background: #fffdf7;
+  white-space: pre;
+}
+.totem-teclado {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(72px, 96px));
+  gap: 12px;
+}
+.totem-teclado button {
+  height: 80px;
+  border: 3px solid var(--tinta);
+  border-radius: var(--raio);
+  background: #fffdf7;
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--tinta);
+}
+.totem-teclado button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--tinta);
+}
+.totem-teclado .ok {
+  background: var(--mandacaru);
+  color: #fff;
+}
+.totem-teclado .ok:disabled {
+  background: var(--papel-2);
+  color: var(--tinta-3);
+}
+.totem-lgpd {
+  font-size: 0.92rem;
+  color: var(--tinta-2);
+  max-width: 52ch;
+  border-left: 4px solid var(--azulejo);
+  padding-left: 12px;
+  text-align: left;
+}
+.totem-processando {
+  display: grid;
+  justify-items: center;
+}
+.totem-processando .trilha-pagamento {
+  width: min(520px, 100%);
+}
+
+.totem-senha .codigo {
+  font-size: clamp(4rem, 16vw, 8rem);
+  color: var(--acafrao);
+}
+.totem-senha .sobrelinha {
+  color: var(--acafrao);
+}
+
+.folha-totem {
+  font-size: 1.15rem;
+}
+.folha-totem .botao {
+  min-height: 64px;
+}
+.folha-totem .quantidade button {
+  width: 60px;
+  height: 60px;
+}
+.totem-modal .folha {
+  color: var(--tinta);
+}
+
+.totem-sair {
+  position: fixed;
+  right: 10px;
+  bottom: 6px;
+  font-size: 0.75rem;
+  color: var(--tinta-3);
+  z-index: 70;
+}
+.totem-inicio ~ .totem-sair {
+  color: rgba(251, 246, 234, 0.7);
+}
+
+@media (min-width: 960px) and (orientation: landscape) {
+  .totem-cardapio {
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 1fr auto;
+    align-items: start;
+  }
+  .totem-categorias {
+    flex-direction: column;
+    overflow: visible;
+    position: sticky;
+    top: 20px;
+  }
+  .totem-categorias button {
+    text-align: left;
+  }
+  .totem-barra {
+    grid-column: 1 / -1;
+  }
+}
+
+/* totem vertical (padrão de loja): cartões maiores, categorias em linha */
+@media (orientation: portrait) and (min-width: 700px) {
+  .totem-itens {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .totem-item-nome {
+    font-size: 1.5rem;
+  }
+  .totem-item-preco {
+    font-size: 1.4rem;
+  }
+  .totem-categorias button {
+    min-height: 80px;
+    font-size: 1.3rem;
+  }
+}

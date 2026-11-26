@@ -1,0 +1,11 @@
+{
+  "name": "Raízes do Nordeste",
+  "short_name": "Raízes",
+  "description": "Peça, retire sem fila e junte pontos.",
+  "start_url": "./#/cardapio",
+  "display": "standalone",
+  "background_color": "#f3e9d2",
+  "theme_color": "#1e1a16",
+  "lang": "pt-BR",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
