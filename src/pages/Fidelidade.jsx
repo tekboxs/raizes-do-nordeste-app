@@ -7,7 +7,7 @@ import { OFERTA_PERSONALIZADA } from '../data/promocoes'
 function ComoFunciona() {
   return (
     <section className="cartao" aria-labelledby="h-como">
-      <h2 id="h-como" style={{ fontSize: '1.2rem' }}>
+      <h2 id="h-como">
         Como funciona
       </h2>
       <ul>
@@ -74,7 +74,7 @@ export default function Fidelidade() {
       <div className="layout-duplo">
         <div style={{ display: 'grid', gap: 20 }}>
           <div className="placar">
-            <span className="sobrelinha" style={{ color: 'var(--papel-2)' }}>
+            <span className="sobrelinha">
               Nível {n.nome}
             </span>
             <span className="numero">{conta.pontos.saldo}</span>
@@ -86,7 +86,7 @@ export default function Fidelidade() {
           </div>
 
           <section className="cartao" aria-labelledby="h-recompensas">
-            <h2 id="h-recompensas" style={{ fontSize: '1.2rem' }}>
+            <h2 id="h-recompensas">
               Recompensas
             </h2>
             <ul className="historico">
@@ -101,8 +101,8 @@ export default function Fidelidade() {
           </section>
 
           {conta.consentimentos.personalizacao.ativo && (
-            <article className="campanha azul">
-              <p className="sobrelinha" style={{ color: '#f3d27a' }}>
+            <article className="campanha destaque">
+              <p className="sobrelinha">
                 Oferta personalizada
               </p>
               <h3>{OFERTA_PERSONALIZADA.titulo}</h3>
@@ -113,7 +113,7 @@ export default function Fidelidade() {
 
         <aside style={{ display: 'grid', gap: 20 }}>
           <section className="cartao" aria-labelledby="h-extrato">
-            <h2 id="h-extrato" style={{ fontSize: '1.2rem' }}>
+            <h2 id="h-extrato">
               Extrato
             </h2>
             {conta.pontos.historico.length === 0 ? (

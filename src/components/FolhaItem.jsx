@@ -24,12 +24,12 @@ export default function FolhaItem({ item, unidade, aoFechar, aoAdicionar, classN
         <button ref={fecharRef} className="fechar" onClick={aoFechar} aria-label="Fechar">
           ✕
         </button>
-        <Ilustra categoria={item.categoria} />
+        <Ilustra item={item} />
         <div className="folha-corpo">
           <h2 id="folha-titulo">{item.nome}</h2>
           <p>{item.descricao}</p>
           {item.tags.length > 0 && (
-            <p style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <p className="etiquetas">
               {item.tags.map((t) => (
                 <span key={t} className="selo">
                   {t}

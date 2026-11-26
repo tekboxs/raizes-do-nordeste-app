@@ -28,7 +28,7 @@ export default function Pedido() {
         <div style={{ display: 'grid', gap: 20 }}>
           {status === 'cancelado' ? (
             <div className="aviso">
-              <h1 style={{ fontSize: '1.6rem' }}>Pedido cancelado</h1>
+              <h1>Pedido cancelado</h1>
               <p>Este pedido foi cancelado antes do pagamento. Nada foi cobrado.</p>
             </div>
           ) : (
@@ -44,7 +44,7 @@ export default function Pedido() {
                 </>
               ) : (
                 <>
-                  <h1 style={{ fontSize: '1.6rem' }}>Falta o pagamento</h1>
+                  <h1>Falta o pagamento</h1>
                   <Link className="botao" to={`/pagamento/${pedido.id}`}>
                     Pagar agora
                   </Link>
@@ -55,7 +55,7 @@ export default function Pedido() {
 
           {status !== 'cancelado' && (
             <section className="cartao" aria-labelledby="h-status">
-              <h2 id="h-status" style={{ fontSize: '1.2rem' }}>
+              <h2 id="h-status">
                 Acompanhe
               </h2>
               <LinhaDoTempo status={status} />
@@ -70,7 +70,7 @@ export default function Pedido() {
                 </div>
               )}
               {['recebido', 'em-preparo'].includes(status) && (
-                <p style={{ fontSize: '0.88rem', color: 'var(--tinta-2)' }}>
+                <p className="nota">
                   Tempo médio de preparo nesta unidade: {pedido.tempoPreparoMin} min. A tela atualiza sozinha.
                   {estado.demo.velocidade > 1 && ` (Relógio acelerado ${estado.demo.velocidade}× para demonstração.)`}
                 </p>
@@ -80,7 +80,7 @@ export default function Pedido() {
         </div>
 
         <aside className="cartao" aria-labelledby="h-detalhes">
-          <h2 id="h-detalhes" style={{ fontSize: '1.2rem' }}>
+          <h2 id="h-detalhes">
             Pedido {pedido.id}
           </h2>
           <p style={{ fontSize: '0.9rem' }}>

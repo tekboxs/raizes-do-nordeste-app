@@ -25,19 +25,26 @@ const PASSOS = ['consumo', 'cardapio', 'revisao', 'identificar', 'pagamento']
 
 function TelaInicio({ unidade, aoComecar }) {
   return (
-    <button className="totem-inicio" onClick={aoComecar}>
-      <div className="bandeirinhas" aria-hidden="true" />
-      <Selo className="totem-selo" />
-      <h1>Raízes do Nordeste</h1>
-      <p className="totem-chamada">Toque para fazer seu pedido</p>
-      <div className="totem-vitrine" aria-hidden="true">
-        {['cuscuz', 'tapiocas', 'bebidas', 'bolos'].map((c) => (
-          <Ilustra key={c} categoria={c} />
-        ))}
-      </div>
-      <p className="totem-rodape-inicio">
-        {unidade.nome} · {unidade.cidade}. Este totem não pede login e apaga tudo depois de 1 minuto sem uso.
-      </p>
+    <button className="totem-inicio" onClick={aoComecar} aria-label="Toque para fazer seu pedido">
+      <span className="totem-inicio-topo">
+        <Selo className="totem-selo" />
+        <span>Raízes do Nordeste</span>
+        <span className="totem-inicio-unidade">
+          {unidade.nome} · {unidade.cidade}
+        </span>
+      </span>
+      <span className="totem-inicio-centro">
+        <span className="totem-titulo">Peça aqui e retire no balcão</span>
+        <span className="totem-vitrine" aria-hidden="true">
+          {['cuscuz-ovo', 'tapioca-carne-sol', 'cafe-coado', 'bolo-rolo'].map((id, i) => (
+            <Ilustra key={id} item={{ id, categoria: ['cuscuz', 'tapiocas', 'bebidas', 'bolos'][i] }} />
+          ))}
+        </span>
+      </span>
+      <span className="totem-inicio-base">
+        <span className="botao totem-botao">Toque para começar</span>
+        <span className="totem-rodape-inicio">Sem login. O pedido é apagado depois de 1 minuto sem uso.</span>
+      </span>
     </button>
   )
 }
@@ -76,7 +83,7 @@ function TelaCardapio({ unidade, linhas, opcoes, aoAbrir, aoRevisar }) {
       <div className="totem-itens">
         {itens.map(({ item, disp }) => (
           <button key={item.id} className={`totem-item ${disp.disponivel ? '' : 'indisponivel'}`} onClick={() => disp.disponivel && aoAbrir(item)} aria-disabled={!disp.disponivel}>
-            <Ilustra categoria={item.categoria} />
+            <Ilustra item={item} />
             <span className="totem-item-nome">{item.nome}</span>
             <span className="totem-item-preco">{disp.disponivel ? dinheiro(item.preco) : TEXTO_MOTIVO[disp.motivo]}</span>
           </button>
@@ -185,7 +192,13 @@ function TelaPagamento({ pedido, cenario, despacharGlobal, aoAprovar, aoBalcao }
   const [fase, setFase] = useState('pronto')
   const [motivo, setMotivo] = useState('')
   const vivo = useRef(true)
-  useEffect(() => () => (vivo.current = false), [])
+  // reativa no remount do StrictMode (dev monta, desmonta e monta de novo)
+  useEffect(() => {
+    vivo.current = true
+    return () => {
+      vivo.current = false
+    }
+  }, [])
 
   async function pagar(m) {
     if (fase === 'enviando') return

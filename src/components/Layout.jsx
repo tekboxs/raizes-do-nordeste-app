@@ -23,17 +23,13 @@ export default function Layout() {
         Pular para o conteúdo
       </a>
       <Link to="/demo" className="faixa-prototipo">
-        Protótipo acadêmico com dados fictícios · Painel de teste para o avaliador →
+        Protótipo acadêmico com dados fictícios · <span>Painel de teste</span>
       </Link>
       <header className="topo">
-        <div className="bandeirinhas" aria-hidden="true" />
         <div className="topo-linha">
           <Link to="/" className="marca" aria-label="Raízes do Nordeste, página inicial">
             <Selo />
-            <span className="marca-nome">
-              Raízes do Nordeste
-              <small>Lanchonete nordestina</small>
-            </span>
+            <span className="marca-nome">Raízes do Nordeste</span>
           </Link>
           <nav className="nav-desktop" aria-label="Principal">
             <NavLink to="/cardapio">Cardápio</NavLink>

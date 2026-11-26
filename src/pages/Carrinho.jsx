@@ -20,8 +20,8 @@ export default function Carrinho() {
   if (sacola.vazia) {
     return (
       <div className="vazio">
-        <div style={{ width: 140, height: 130, margin: '0 auto 16px', border: 'var(--borda)', borderRadius: 6, overflow: 'hidden' }}>
-          <Ilustra categoria="tapiocas" />
+        <div className="vazio-arte">
+          <Ilustra categoria="cuscuz" />
         </div>
         <h1>Sacola vazia</h1>
         <p>Que tal um cuscuz para começar o dia?</p>
@@ -78,7 +78,7 @@ export default function Carrinho() {
       <div className="layout-duplo">
         <div style={{ display: 'grid', gap: 20 }}>
           <section className="cartao" aria-labelledby="h-itens">
-            <h2 id="h-itens" style={{ fontSize: '1.2rem' }}>
+            <h2 id="h-itens">
               Itens para retirar em {unidade?.nome ?? '...'}
             </h2>
             {sacola.problemas.length > 0 && (
@@ -93,7 +93,7 @@ export default function Carrinho() {
           </section>
 
           <section className="cartao" aria-labelledby="h-cupom">
-            <h2 id="h-cupom" style={{ fontSize: '1.2rem' }}>
+            <h2 id="h-cupom">
               Cupom
             </h2>
             <form onSubmit={aplicar} style={{ display: 'flex', gap: 10, alignItems: 'end' }}>
@@ -112,7 +112,7 @@ export default function Carrinho() {
           </section>
 
           <section className="cartao" aria-labelledby="h-pontos">
-            <h2 id="h-pontos" style={{ fontSize: '1.2rem' }}>
+            <h2 id="h-pontos">
               Usar pontos
             </h2>
             {!conta && (
@@ -154,7 +154,7 @@ export default function Carrinho() {
         </div>
 
         <aside className="cartao" aria-labelledby="h-resumo">
-          <h2 id="h-resumo" style={{ fontSize: '1.2rem' }}>
+          <h2 id="h-resumo">
             Resumo
           </h2>
           <fieldset style={{ border: 0, padding: 0, margin: '0 0 12px' }}>

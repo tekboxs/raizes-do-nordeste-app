@@ -31,7 +31,7 @@ export default function ListaUnidades() {
             {confirmar.perdidos.map((p) => buscarItem(p.linha.itemId).nome).join(', ')}.
           </p>
           <p>Se trocar, esses itens ficam marcados e precisam sair da sacola antes de pagar.</p>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <div className="acoes-linha">
             <button
               className="botao pequeno"
               onClick={() => {
@@ -50,7 +50,7 @@ export default function ListaUnidades() {
       <div className="lista-unidades">
         {UNIDADES.map((u) => (
           <button key={u.id} className={`cartao unidade ${estado.unidadeId === u.id ? 'ativa' : ''}`} onClick={() => escolher(u.id)} aria-pressed={estado.unidadeId === u.id}>
-            <span className="sobrelinha" style={{ marginBottom: 0 }}>
+            <span className="unidade-cidade">
               {u.cidade} · {u.uf}
             </span>
             <h3>{u.nome}</h3>
@@ -59,10 +59,10 @@ export default function ListaUnidades() {
               <br />
               Aberto das {u.horario}
             </span>
+            <span className={`movimento ${u.movimento}`}>{MOVIMENTO[u.movimento]}</span>
             <span className="selos">
-              <span className={`selo ${u.cozinha === 'completa' ? 'verde' : 'azul'}`}>{u.cozinha === 'completa' ? 'Cozinha completa' : 'Cardápio reduzido'}</span>
-              <span className="selo">{MOVIMENTO[u.movimento]}</span>
-              {u.origem && <span className="selo acafrao">Loja fundadora</span>}
+              <span className="selo">{u.cozinha === 'completa' ? 'Cozinha completa' : 'Cardápio reduzido'}</span>
+              {u.origem && <span className="selo">Loja fundadora</span>}
             </span>
           </button>
         ))}

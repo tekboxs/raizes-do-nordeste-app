@@ -54,7 +54,7 @@ export default function Privacidade() {
       <div className="layout-duplo">
         <div style={{ display: 'grid', gap: 20 }}>
           <section className="cartao" aria-labelledby="h-autorizacoes">
-            <h2 id="h-autorizacoes" style={{ fontSize: '1.2rem' }}>
+            <h2 id="h-autorizacoes">
               Suas autorizações
             </h2>
             {CONSENTIMENTOS.map((c) => {
@@ -87,7 +87,7 @@ export default function Privacidade() {
           </section>
 
           <section className="cartao" aria-labelledby="h-dados">
-            <h2 id="h-dados" style={{ fontSize: '1.2rem' }}>
+            <h2 id="h-dados">
               O que guardamos
             </h2>
             <div className="tabela-rolagem">
@@ -143,7 +143,7 @@ export default function Privacidade() {
 
         <aside style={{ display: 'grid', gap: 20 }}>
           <section className="cartao" aria-labelledby="h-auditoria">
-            <h2 id="h-auditoria" style={{ fontSize: '1.2rem' }}>
+            <h2 id="h-auditoria">
               Registro de atividade
             </h2>
             <p style={{ fontSize: '0.9rem' }}>Cada acesso e mudança de autorização fica registrado, para você e para a auditoria da rede.</p>
@@ -158,7 +158,7 @@ export default function Privacidade() {
           </section>
 
           <section className="cartao" aria-labelledby="h-conta">
-            <h2 id="h-conta" style={{ fontSize: '1.2rem' }}>
+            <h2 id="h-conta">
               Conta
             </h2>
             <p>

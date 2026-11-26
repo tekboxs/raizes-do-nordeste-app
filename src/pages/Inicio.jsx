@@ -13,9 +13,7 @@ export default function Inicio() {
       <section className="capa">
         <div className="capa-texto">
           <p className="sobrelinha">Desde 2020, em Recife</p>
-          <h1>
-            Cuscuz quente, café coado e <span>tapioca na hora.</span>
-          </h1>
+          <h1>Cuscuz quente, café coado e tapioca na hora</h1>
           <p>Peça pelo app, retire no balcão sem fila e junte pontos a cada visita. O cardápio muda de unidade para unidade, e no São João muda mais ainda.</p>
           <div className="capa-acoes">
             {unidade ? (
@@ -34,33 +32,40 @@ export default function Inicio() {
             )}
           </div>
         </div>
-        <div className="capa-arte" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr' }}>
-          <Ilustra categoria="cuscuz" />
-          <Ilustra categoria="tapiocas" />
-          <Ilustra categoria="bebidas" />
-          <Ilustra categoria="bolos" />
+        <div className="capa-arte" aria-hidden="true">
+          <Ilustra item={{ id: 'cuscuz-ovo', categoria: 'cuscuz' }} className="capa-prato" />
+          <div className="capa-bilhete">
+            <span className="capa-bilhete-topo">
+              <span>Boa Viagem · Recife</span>
+              <span className="pronto">Pronto para retirada</span>
+            </span>
+            <span className="capa-bilhete-codigo">AG-472</span>
+            <span className="capa-bilhete-itens">
+              <span>1× Cuscuz com ovo e manteiga de garrafa</span>
+              <span>1× Café coado na hora</span>
+            </span>
+            <span className="capa-bilhete-pontos">+24 pontos</span>
+          </div>
         </div>
       </section>
 
       <div className="faixa-campanhas">
         {personalizada && (
-          <article className="campanha azul">
-            <p className="sobrelinha" style={{ color: '#f3d27a' }}>
-              Para você · com base no seu consentimento
-            </p>
+          <article className="campanha destaque">
+            <p className="sobrelinha">Para você · com base no seu consentimento</p>
             <h3>{OFERTA_PERSONALIZADA.titulo}</h3>
             <p>{OFERTA_PERSONALIZADA.texto}</p>
           </article>
         )}
         {CAMPANHAS.map((c) => (
-          <article key={c.id} className={`campanha ${c.cor}`}>
+          <article key={c.id} className="campanha">
             <h3>{c.titulo}</h3>
             <p>{c.texto}</p>
           </article>
         ))}
       </div>
 
-      <section id="unidades" style={{ scrollMarginTop: 90 }}>
+      <section id="unidades" className="secao-unidades">
         <h2>Onde você vai retirar?</h2>
         <p>Cada loja tem cozinha, estoque e horário próprios. Escolha a sua para ver só o que ela prepara hoje.</p>
         <ListaUnidades />

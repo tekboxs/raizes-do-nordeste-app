@@ -1,5 +1,5 @@
-// Ícones de traço simples (24x24), herdam a cor do texto.
-const base = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
+// Ícones de traço simples (24x24, traço 1.6), herdam a cor do texto.
+const base = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
 
 export const IconeCardapio = () => (
   <svg {...base}>
@@ -46,5 +46,10 @@ export const IconeEscudo = () => (
   <svg {...base}>
     <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z" />
     <path d="m9 12 2 2 4-4" />
+  </svg>
+)
+export const IconeMais = () => (
+  <svg {...base} width={16} height={16} strokeWidth={2}>
+    <path d="M12 5v14M5 12h14" />
   </svg>
 )

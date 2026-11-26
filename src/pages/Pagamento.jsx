@@ -113,7 +113,7 @@ export default function Pagamento() {
       <h1>Pagamento</h1>
       <div className="layout-duplo">
         <section className="cartao" aria-labelledby="h-forma">
-          <h2 id="h-forma" style={{ fontSize: '1.2rem' }}>
+          <h2 id="h-forma">
             Forma de pagamento
           </h2>
           <div className="metodos" role="radiogroup" aria-label="Forma de pagamento">
@@ -157,7 +157,7 @@ export default function Pagamento() {
             {fase === 'aprovado' && (
               <div className="aviso ok">
                 <p>
-                  <strong>Pagamento aprovado!</strong> Levando você para o acompanhamento do pedido...
+                  <strong>Pagamento aprovado.</strong> Abrindo o acompanhamento do pedido…
                 </p>
               </div>
             )}
@@ -210,7 +210,7 @@ export default function Pagamento() {
         </section>
 
         <aside className="cartao" aria-labelledby="h-pedido">
-          <h2 id="h-pedido" style={{ fontSize: '1.2rem' }}>
+          <h2 id="h-pedido">
             Pedido {pedido.id}
           </h2>
           <p style={{ fontSize: '0.92rem' }}>

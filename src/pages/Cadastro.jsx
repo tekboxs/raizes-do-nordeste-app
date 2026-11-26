@@ -69,7 +69,7 @@ export default function Cadastro() {
         {campo('telefone', 'Celular com DDD', { inputMode: 'tel', autoComplete: 'tel', placeholder: '(81) 99999-0000' }, 'Para avisar quando o pedido ficar pronto.')}
         {campo('senha', 'Senha', { type: 'password', autoComplete: 'new-password' }, 'Mínimo de 8 caracteres, com letras e número.')}
 
-        <h2 style={{ fontSize: '1.15rem', marginTop: 24 }}>Seus dados, suas escolhas</h2>
+        <h2 className="subtitulo">Seus dados, suas escolhas</h2>
 
         <div className="consentimento">
           <input type="checkbox" id="termos" checked={cons.termos} onChange={marcar('termos')} aria-invalid={!!erros.termos} aria-describedby="termos-dica" />
