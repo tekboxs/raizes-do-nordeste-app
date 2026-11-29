@@ -29,9 +29,9 @@ Abra **Painel de teste** (faixa azul no topo, ou `#/demo`). Lá dá para escolhe
 - **React Router (HashRouter)**: as rotas funcionam em qualquer hospedagem estática, sem configurar redirecionamento.
 - **Estado com `useReducer` + Context**, persistido no `localStorage` do navegador (simula o back-end).
 - **CSS próprio, mobile-first**, com breakpoints em 640 px e 960 px, e regra de orientação para o totem vertical.
-- **Regras de negócio em funções puras** (`src/domain`), testadas isoladamente.
-- **Ilustrações em SVG** (estilo xilogravura): nenhuma imagem para baixar, carga rápida.
-- **Acessibilidade**: fonte Atkinson Hyperlegible, foco visível, rótulos ARIA, `prefers-reduced-motion`.
+- **Regras de negócio em funções puras** (`src/dominio`), testadas isoladamente.
+- **Fotos com licença livre** no cardápio, com autor e licença de cada uma na tela Créditos.
+- **Acessibilidade**: fontes Figtree e Instrument Serif, foco visível, rótulos ARIA, `prefers-reduced-motion`.
 
 ## Rodando localmente
 
@@ -47,12 +47,17 @@ npm run build      # gera dist/
 
 ```
 src/
-  data/        cardápio, unidades e promoções mockados
-  domain/      regras puras: disponibilidade, sacola, fidelidade, pagamento, pedido, validação
-  state/       estado global (reducer), provider e hooks
-  components/  componentes reutilizados
-  pages/       telas do app/web
-  totem/       canal totem
+  app/          App, Layout (casca) e rotas.js: todas as rotas num lugar só
+  core/         utilitários (formato, validação) e estilo/ (tokens, base, componentes, responsivo)
+  dominio/      regras puras usadas por várias telas: disponibilidade, carrinho, fidelidade, pagamento, pedido
+  dados/        cardápio, unidades, promoções e créditos das fotos (mock)
+  estado/       estado global (reducer), provider e hooks
+  componentes/  componentes usados por mais de um módulo
+  modulos/      uma pasta por funcionalidade: tela, componentes e CSS próprios
+    cardapio/ carrinho/ pagamento/ pedido/ fidelidade/ conta/ privacidade/
+    inicio/ unidades/ totem/ demo/ creditos/
 ```
+
+Componente usado por um só módulo mora em `modulos/<modulo>/componentes/`; quando passa a ser usado por outro, sobe para `componentes/`. O `index.css` só importa os CSS na ordem da cascata.
 
 Projeto acadêmico. Marca, unidades, pessoas e dados são fictícios; nenhum pagamento real é feito.
