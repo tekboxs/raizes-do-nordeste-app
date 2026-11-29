@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { useApp } from '../state/AppProvider'
+import { useApp } from '../../../estado/AppProvider'
+import { ROTAS } from '../../../app/rotas'
 
-// LGPD: aviso na primeira visita. Recusar não bloqueia o uso; o essencial (sacola, sessão) sempre funciona.
 export default function AvisoCookies() {
   const { dispatch } = useApp()
   const responder = (escolha) => dispatch({ tipo: 'responderCookies', escolha })
@@ -13,7 +13,7 @@ export default function AvisoCookies() {
         registramos de forma anônima quais telas são mais usadas, para melhorar o cardápio digital. Não usamos rastreadores de anúncio.
       </p>
       <p>
-        <Link to="/politica">Ler a política de privacidade</Link>
+        <Link to={ROTAS.politica}>Ler a política de privacidade</Link>
       </p>
       <div className="acoes">
         <button className="botao secundario" onClick={() => responder('essenciais')}>

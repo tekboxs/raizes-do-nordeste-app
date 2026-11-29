@@ -1,4 +1,4 @@
-import { MAX_POR_LINHA } from '../domain/carrinho'
+import { MAX_POR_LINHA } from '../dominio/carrinho'
 
 export default function Quantidade({ valor, aoMudar, minimo = 0, rotulo = 'Quantidade' }) {
   return (

@@ -1,11 +1,8 @@
-// Foto de cada item do cardápio. Imagens com licença livre do Wikimedia Commons,
-// reduzidas para 480 px; autoria e licença ficam em src/data/creditos-fotos.json.
-import creditos from '../data/creditos-fotos.json'
+import creditos from '../dados/creditos-fotos.json'
 
 const COM_FOTO = new Set(creditos.map((c) => c.item))
 
-// item usado quando só a categoria é conhecida
-const PADRAO = {
+const FOTO_DA_CATEGORIA = {
   tapiocas: 'tapioca-queijo',
   cuscuz: 'cuscuz-ovo',
   pratos: 'baiao-de-dois',
@@ -14,12 +11,18 @@ const PADRAO = {
   juninos: 'pamonha',
 }
 
-export default function Ilustra({ item, categoria, className = '' }) {
+export default function Ilustra({ item, categoria, className = '', prioridade = false }) {
   const cat = item?.categoria ?? categoria ?? 'tapiocas'
-  const id = COM_FOTO.has(item?.id) ? item.id : (PADRAO[cat] ?? 'tapioca-queijo')
+  const id = COM_FOTO.has(item?.id) ? item.id : (FOTO_DA_CATEGORIA[cat] ?? 'tapioca-queijo')
   return (
     <span className={`ilustra ${className}`} aria-hidden="true">
-      <img src={`${import.meta.env.BASE_URL}fotos/${id}.jpg`} alt="" decoding="async" />
+      <img
+        src={`${import.meta.env.BASE_URL}fotos/${id}.jpg`}
+        alt=""
+        loading={prioridade ? 'eager' : 'lazy'}
+        fetchPriority={prioridade ? 'high' : 'auto'}
+        decoding="async"
+      />
     </span>
   )
 }

@@ -1,5 +1,4 @@
-// O status do pedido é DERIVADO do tempo desde o pagamento aprovado.
-// No sistema real ele viria do back-end (eventos da cozinha); aqui o relógio simula a cozinha.
+// Sem back-end, o tempo desde o pagamento aprovado faz o papel da cozinha e define o status.
 
 export const ETAPAS = [
   { id: 'aguardando-pagamento', nome: 'Aguardando pagamento', texto: 'Estamos esperando a confirmação do parceiro de pagamento.' },

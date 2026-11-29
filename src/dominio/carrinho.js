@@ -1,5 +1,5 @@
-import { buscarItem } from '../data/cardapio'
-import { CUPONS } from '../data/promocoes'
+import { buscarItem } from '../dados/cardapio'
+import { CUPONS } from '../dados/promocoes'
 import { disponibilidade } from './disponibilidade'
 
 export const MAX_POR_LINHA = 20

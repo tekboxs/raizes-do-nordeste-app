@@ -1,11 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { useApp } from '../state/AppProvider'
-import { dataHora } from '../domain/formato'
-import { IconeEscudo } from '../components/Icones'
+import { useApp } from '../../estado/AppProvider'
+import { dataHora } from '../../core/formato'
+import { ROTAS } from '../../app/rotas'
 
-// Central de privacidade (direitos do titular, LGPD art. 18): ver, baixar, corrigir via suporte,
-// revogar consentimentos, excluir a conta. Toda mudança fica registrada na auditoria da conta.
 const CONSENTIMENTOS = [
   { chave: 'fidelidade', nome: 'Programa de fidelidade', texto: 'Uso do histórico de pedidos para pontos e níveis.' },
   { chave: 'personalizacao', nome: 'Ofertas personalizadas', texto: 'Uso de frequência de consumo e faixa de idade para escolher campanhas. Revogar apaga sua data de nascimento.' },
@@ -27,7 +25,7 @@ export default function Privacidade() {
     }
   }, [contaId, dispatch])
 
-  if (!conta) return <Navigate to="/entrar?voltar=/privacidade" replace />
+  if (!conta) return <Navigate to={ROTAS.entrar(ROTAS.privacidade)} replace />
 
   const pedidosDaConta = estado.pedidos.filter((p) => p.contaId === conta.id)
 
@@ -45,9 +43,6 @@ export default function Privacidade() {
 
   return (
     <>
-      <p className="sobrelinha" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <IconeEscudo /> LGPD
-      </p>
       <h1>Meus dados</h1>
       <p>Aqui você vê tudo o que sabemos sobre você, muda suas autorizações e pode apagar a conta.</p>
 
@@ -134,7 +129,7 @@ export default function Privacidade() {
               <button className="botao secundario pequeno" onClick={baixar}>
                 Baixar meus dados (JSON)
               </button>
-              <Link className="botao secundario pequeno" to="/politica">
+              <Link className="botao secundario pequeno" to={ROTAS.politica}>
                 Política de privacidade
               </Link>
             </p>
@@ -166,7 +161,7 @@ export default function Privacidade() {
                 className="botao secundario pequeno"
                 onClick={() => {
                   dispatch({ tipo: 'sair' })
-                  navegar('/')
+                  navegar(ROTAS.inicio)
                 }}
               >
                 Sair da conta
@@ -186,7 +181,7 @@ export default function Privacidade() {
                     className="botao pequeno"
                     onClick={() => {
                       dispatch({ tipo: 'excluirConta' })
-                      navegar('/')
+                      navegar(ROTAS.inicio)
                     }}
                   >
                     Sim, excluir

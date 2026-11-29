@@ -1,6 +1,4 @@
-// Unidades mockadas. "cozinha" define o que a loja consegue produzir:
-// "completa" faz tudo; "reduzida" não tem forno nem fogão industrial.
-// "estoque" lista só as exceções: item ausente = disponível, 0 = esgotado.
+// estoque lista só as exceções: item ausente = disponível, 0 = esgotado.
 export const UNIDADES = [
   {
     id: 'recife-boa-viagem',
@@ -13,7 +11,6 @@ export const UNIDADES = [
     movimento: 'alto',
     tempoPreparoMin: 14,
     estoque: {},
-    origem: true,
   },
   {
     id: 'caruaru-centro',

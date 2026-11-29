@@ -1,8 +1,7 @@
 import { useApp } from './AppProvider'
-import { aplicarCupom, calcularTotais, linhasIndisponiveis, subtotal } from '../domain/carrinho'
-import { avaliarRecompensa, RECOMPENSAS } from '../domain/fidelidade'
+import { aplicarCupom, calcularTotais, linhasIndisponiveis, subtotal } from '../dominio/carrinho'
+import { avaliarRecompensa, RECOMPENSAS } from '../dominio/fidelidade'
 
-// Tudo que a tela precisa saber sobre a sacola do app, já calculado.
 export function useSacola() {
   const { estado, unidade, conta, opcoesDisponibilidade } = useApp()
   const linhas = estado.carrinho

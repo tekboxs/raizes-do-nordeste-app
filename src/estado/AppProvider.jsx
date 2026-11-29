@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useState } from 'react'
 import { reducer, carregar, salvar } from './estado'
-import { buscarUnidade } from '../data/unidades'
+import { buscarUnidade } from '../dados/unidades'
 
 const Ctx = createContext(null)
 
@@ -31,7 +31,6 @@ export function useApp() {
   return v
 }
 
-// Relógio que re-renderiza a cada intervalo (status do pedido "ao vivo").
 export function useAgora(intervaloMs = 1000) {
   const [agora, setAgora] = useState(() => Date.now())
   useEffect(() => {

@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
-import { useApp } from '../state/AppProvider'
-import { gatewayPadrao, processarPagamento } from '../domain/pagamento'
-import { dinheiro, METODOS } from '../domain/formato'
-import { linhasIndisponiveis } from '../domain/carrinho'
-import { buscarUnidade } from '../data/unidades'
-import { validarCartao, validarCvv, validarValidade } from '../domain/validacao'
-import { LinhasSacola } from '../components/ResumoSacola'
-import TrilhaPagamento from '../components/TrilhaPagamento'
-import QrFalso from '../components/QrFalso'
-import { IconeCadeado } from '../components/Icones'
+import { useApp } from '../../estado/AppProvider'
+import { gatewayPadrao, processarPagamento } from '../../dominio/pagamento'
+import { dinheiro, METODOS } from '../../core/formato'
+import { linhasIndisponiveis } from '../../dominio/carrinho'
+import { buscarUnidade } from '../../dados/unidades'
+import { validarCartao, validarCvv, validarValidade } from '../../core/validacao'
+import { LinhasSacola } from '../../componentes/ResumoSacola'
+import TrilhaPagamento from '../../componentes/TrilhaPagamento'
+import qrPix from '../../assets/qr-pix.png'
+import { IconeCadeado } from '../../componentes/Icones'
+import { ROTAS } from '../../app/rotas'
 
 const METODOS_APP = ['pix', 'credito', 'debito', 'carteira']
 
@@ -33,9 +34,9 @@ export default function Pagamento() {
     }
   }, [])
 
-  if (!pedido) return <Navigate to="/pedidos" replace />
-  if (pedido.pagamento.estado === 'aprovado' && fase !== 'aprovado') return <Navigate to={`/pedido/${id}`} replace />
-  if (pedido.canceladoEm) return <Navigate to={`/pedido/${id}`} replace />
+  if (!pedido) return <Navigate to={ROTAS.pedidos} replace />
+  if (pedido.pagamento.estado === 'aprovado' && fase !== 'aprovado') return <Navigate to={ROTAS.pedido(id)} replace />
+  if (pedido.canceladoEm) return <Navigate to={ROTAS.pedido(id)} replace />
 
   const unidade = buscarUnidade(pedido.unidadeId)
   const ocupado = fase === 'enviando'
@@ -54,8 +55,8 @@ export default function Pagamento() {
   }
 
   async function pagar() {
-    if (ocupado) return // evita duplo envio
-    // revalida estoque/disponibilidade no último momento
+    if (ocupado) return
+    // o estoque pode ter mudado desde que o item entrou na sacola
     const problemas = linhasIndisponiveis(pedido.linhas, unidade, opcoesDisponibilidade)
     if (problemas.length) {
       setFase('pronto')
@@ -70,7 +71,7 @@ export default function Pagamento() {
     if (!montado.current) return
     setFase(resultado.estado)
     if (resultado.estado === 'recusado') setMensagem(resultado.motivo)
-    if (resultado.estado === 'aprovado') setTimeout(() => montado.current && navegar(`/pedido/${pedido.id}`), 1400)
+    if (resultado.estado === 'aprovado') setTimeout(() => montado.current && navegar(ROTAS.pedido(pedido.id)), 1400)
   }
 
   function consultar() {
@@ -78,7 +79,7 @@ export default function Pagamento() {
     if (r.status === 'aprovado') {
       dispatch({ tipo: 'resultadoPagamento', pedidoId: pedido.id, metodo, resultado: { estado: 'aprovado', transacaoId: r.transacaoId } })
       setFase('aprovado')
-      setTimeout(() => montado.current && navegar(`/pedido/${pedido.id}`), 1400)
+      setTimeout(() => montado.current && navegar(ROTAS.pedido(pedido.id)), 1400)
     } else if (r.status === 'recusado') {
       setFase('recusado')
       setMensagem(r.motivo)
@@ -89,7 +90,7 @@ export default function Pagamento() {
 
   function cancelar() {
     dispatch({ tipo: 'cancelarPedido', pedidoId: pedido.id })
-    navegar('/carrinho')
+    navegar(ROTAS.carrinho)
   }
 
   const campoCartao = (campo, rotulo, props) => (
@@ -109,7 +110,6 @@ export default function Pagamento() {
 
   return (
     <>
-      <p className="sobrelinha">Passo 4 de 4</p>
       <h1>Pagamento</h1>
       <div className="layout-duplo">
         <section className="cartao" aria-labelledby="h-forma">
@@ -141,7 +141,7 @@ export default function Pagamento() {
             )}
             {metodo === 'pix' && (
               <>
-                <QrFalso semente={pedido.id} />
+                <img className="qr" src={qrPix} alt="QR Code do Pix (simulado)" />
                 <p>Ao confirmar, o parceiro gera o Pix. No protótipo, a confirmação chega sozinha.</p>
               </>
             )}
@@ -189,7 +189,7 @@ export default function Pagamento() {
             {fase === 'pronto' && mensagem && (
               <div className="aviso erro">
                 <p>{mensagem}</p>
-                <Link to="/carrinho">Voltar à sacola</Link>
+                <Link to={ROTAS.carrinho}>Voltar à sacola</Link>
               </div>
             )}
             {fase === 'sem-resposta' && mensagem && <p role="status">{mensagem}</p>}
@@ -230,7 +230,7 @@ export default function Pagamento() {
             </div>
           </div>
           <p style={{ fontSize: '0.85rem' }}>
-            Cenário de teste ativo: <strong>{estado.demo.cenario}</strong> · <Link to="/demo">mudar</Link>
+            Cenário de teste ativo: <strong>{estado.demo.cenario}</strong> · <Link to={ROTAS.demo}>mudar</Link>
           </p>
         </aside>
       </div>

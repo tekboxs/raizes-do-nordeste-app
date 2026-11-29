@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
-// Totem: depois de `limiteMs` sem toque, mostra um aviso com contagem regressiva;
-// se ninguém responder em `avisoMs`, chama aoExpirar (limpa a sessão e volta ao início).
 export function useInatividade({ ativo, limiteMs = 60000, avisoMs = 15000, aoExpirar }) {
-  const [restante, setRestante] = useState(null) // segundos restantes quando o aviso está aberto
+  const [segundosRestantes, setSegundosRestantes] = useState(null)
   const ultimo = useRef(0)
   const expirar = useRef(aoExpirar)
 
@@ -21,13 +19,13 @@ export function useInatividade({ ativo, limiteMs = 60000, avisoMs = 15000, aoExp
     ultimo.current = Date.now()
     const t = setInterval(() => {
       const parado = Date.now() - ultimo.current
-      if (parado < limiteMs) return setRestante(null)
+      if (parado < limiteMs) return setSegundosRestantes(null)
       const falta = Math.ceil((limiteMs + avisoMs - parado) / 1000)
       if (falta <= 0) {
-        setRestante(null)
+        setSegundosRestantes(null)
         ultimo.current = Date.now()
         expirar.current()
-      } else setRestante(falta)
+      } else setSegundosRestantes(falta)
     }, 500)
     return () => {
       clearInterval(t)
@@ -37,8 +35,8 @@ export function useInatividade({ ativo, limiteMs = 60000, avisoMs = 15000, aoExp
 
   const continuar = () => {
     ultimo.current = Date.now()
-    setRestante(null)
+    setSegundosRestantes(null)
   }
 
-  return { restante: ativo ? restante : null, continuar }
+  return { segundosRestantes: ativo ? segundosRestantes : null, continuar }
 }

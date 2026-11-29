@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { carrinhoReducer, subtotal, aplicarCupom, calcularTotais, linhasIndisponiveis } from './carrinho'
-import { buscarItem } from '../data/cardapio'
-import { buscarUnidade } from '../data/unidades'
+import { buscarItem } from '../dados/cardapio'
+import { buscarUnidade } from '../dados/unidades'
 
 const cafe = buscarItem('cafe-coado') // 600
 const cuscuz = buscarItem('cuscuz-ovo') // 1600

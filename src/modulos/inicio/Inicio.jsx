@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
-import { useApp } from '../state/AppProvider'
-import { CAMPANHAS, OFERTA_PERSONALIZADA } from '../data/promocoes'
-import ListaUnidades from '../components/ListaUnidades'
-import Ilustra from '../components/Ilustra'
+import { useApp } from '../../estado/AppProvider'
+import { CAMPANHAS, OFERTA_PERSONALIZADA } from '../../dados/promocoes'
+import ListaUnidades from '../../componentes/ListaUnidades'
+import Ilustra from '../../componentes/Ilustra'
+import { ROTAS } from '../../app/rotas'
 
 export default function Inicio() {
   const { unidade, conta } = useApp()
@@ -17,7 +18,7 @@ export default function Inicio() {
           <p>Peça pelo app, retire no balcão sem fila e junte pontos a cada visita. O cardápio muda de unidade para unidade, e no São João muda mais ainda.</p>
           <div className="capa-acoes">
             {unidade ? (
-              <Link to="/cardapio" className="botao">
+              <Link to={ROTAS.cardapio} className="botao">
                 Ver cardápio de {unidade.nome}
               </Link>
             ) : (
@@ -26,14 +27,14 @@ export default function Inicio() {
               </a>
             )}
             {!conta && (
-              <Link to="/cadastro" className="botao secundario">
+              <Link to={ROTAS.cadastro()} className="botao secundario">
                 Criar conta
               </Link>
             )}
           </div>
         </div>
         <div className="capa-arte" aria-hidden="true">
-          <Ilustra item={{ id: 'cuscuz-ovo', categoria: 'cuscuz' }} className="capa-prato" />
+          <Ilustra item={{ id: 'cuscuz-ovo', categoria: 'cuscuz' }} className="capa-prato" prioridade />
           <div className="capa-bilhete">
             <span className="capa-bilhete-topo">
               <span>Boa Viagem · Recife</span>

@@ -1,14 +1,17 @@
 import { useCallback, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { CATEGORIAS, ITENS } from '../data/cardapio'
-import { disponibilidade } from '../domain/disponibilidade'
-import { dinheiro } from '../domain/formato'
-import { quantidadeTotal } from '../domain/carrinho'
-import { useApp } from '../state/AppProvider'
-import { useSacola } from '../state/useSacola'
-import CartaoItem from '../components/CartaoItem'
-import FolhaItem from '../components/FolhaItem'
-import { LinhasSacola, Totais } from '../components/ResumoSacola'
+import { CATEGORIAS, ITENS } from '../../dados/cardapio'
+import { disponibilidade } from '../../dominio/disponibilidade'
+import { dinheiro } from '../../core/formato'
+import { quantidadeTotal } from '../../dominio/carrinho'
+import { useApp } from '../../estado/AppProvider'
+import { useSacola } from '../../estado/useSacola'
+import CartaoItem from './componentes/CartaoItem'
+import FolhaItem from '../../componentes/FolhaItem'
+import { LinhasSacola, Totais } from '../../componentes/ResumoSacola'
+import PedidoEmAndamento from './componentes/PedidoEmAndamento'
+import { ROTAS } from '../../app/rotas'
+import { IconeSol } from '../../componentes/Icones'
 
 export default function Cardapio() {
   const { unidade, dispatch, opcoesDisponibilidade } = useApp()
@@ -17,14 +20,14 @@ export default function Cardapio() {
   const [aviso, setAviso] = useState('')
   const fechar = useCallback(() => setAberto(null), [])
 
-  if (!unidade) return <Navigate to="/unidades" replace />
+  if (!unidade) return <Navigate to={ROTAS.unidades} replace />
 
   const porCategoria = CATEGORIAS.map((c) => ({
     ...c,
     itens: ITENS.filter((i) => i.categoria === c.id).map((item) => ({ item, disp: disponibilidade(item, unidade, opcoesDisponibilidade) })),
   }))
-  // disponíveis primeiro dentro de cada categoria
-  porCategoria.forEach((c) => c.itens.sort((a, b) => Number(b.disp.disponivel) - Number(a.disp.disponivel)))
+  const disponiveisPrimeiro = (a, b) => Number(b.disp.disponivel) - Number(a.disp.disponivel)
+  porCategoria.forEach((c) => c.itens.sort(disponiveisPrimeiro))
 
   function adicionar({ item, qtd, obs }) {
     dispatch({ tipo: 'carrinho', acao: { tipo: 'adicionar', item, qtd, obs } })
@@ -38,23 +41,19 @@ export default function Cardapio() {
   return (
     <>
       <div className="cabecalho-cardapio">
-        <div>
-          <p className="sobrelinha">
-            Passo 2 de 4 · {unidade.cidade}/{unidade.uf}
-          </p>
-          <h1>Cardápio de {unidade.nome}</h1>
-        </div>
-        <p style={{ margin: 0 }}>
-          Preparo em ~{unidade.tempoPreparoMin} min{unidade.movimento === 'alto' && ' (horário de movimento alto)'} ·{' '}
-          <Link to="/unidades">trocar unidade</Link>
+        <h1 className="titulo-fome">
+          Tá com fome de quê?
+          <IconeSol className="sol" />
+        </h1>
+        <p>
+          Retirada em {unidade.nome}, {unidade.cidade}. Pronto em ~{unidade.tempoPreparoMin} min
+          {unidade.movimento === 'alto' && ', casa cheia agora'}.
+          {unidade.cozinha === 'reduzida' && ' Cozinha reduzida, sem pratos de forno e fogão.'}{' '}
+          <Link to={ROTAS.unidades}>Trocar unidade</Link>
         </p>
       </div>
 
-      {unidade.cozinha === 'reduzida' && (
-        <div className="aviso info">
-          <p>Esta loja é um quiosque com cozinha reduzida: pratos de forno e fogão aparecem, mas ficam indisponíveis aqui.</p>
-        </div>
-      )}
+      <PedidoEmAndamento />
 
       <nav className="abas-categorias" aria-label="Categorias">
         {porCategoria.map((c) => (
@@ -72,9 +71,16 @@ export default function Cardapio() {
               {c.id === 'juninos' && !c.itens.some((x) => x.disp.disponivel) && (
                 <p>Os quitutes de São João voltam em junho. Pode olhar, mas ainda não dá para pedir.</p>
               )}
-              <div className="grade-itens">
-                {c.itens.map(({ item, disp }) => (
-                  <CartaoItem key={item.id} item={item} disp={disp} aoAbrir={setAberto} />
+              <div className={`bento n-${c.itens.length}`}>
+                {c.itens.map(({ item, disp }, i) => (
+                  <CartaoItem
+                    key={item.id}
+                    item={item}
+                    disp={disp}
+                    aoAbrir={setAberto}
+                    destaque={i === 0 && disp.disponivel}
+                    prioridade={c === porCategoria[0] && i === 0}
+                  />
                 ))}
               </div>
             </section>
@@ -90,7 +96,7 @@ export default function Cardapio() {
               <>
                 <LinhasSacola linhas={sacola.linhas} problemas={sacola.problemas} />
                 <Totais {...sacola} />
-                <Link to="/carrinho" className="botao cheio">
+                <Link to={ROTAS.carrinho} className="botao cheio">
                   Revisar e pagar
                 </Link>
               </>
@@ -104,11 +110,11 @@ export default function Cardapio() {
       </div>
 
       {qtd > 0 && (
-        <Link to="/carrinho" className="barra-carrinho">
+        <Link to={ROTAS.carrinho} className="barra-carrinho">
           <span>
             {qtd} {qtd === 1 ? 'item' : 'itens'} · {dinheiro(sacola.totais.total)}
           </span>
-          <span>Ver sacola →</span>
+          <span>Ver sacola</span>
         </Link>
       )}
 

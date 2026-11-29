@@ -1,25 +1,24 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { useApp } from '../state/AppProvider'
-import { buscarUnidade, UNIDADES } from '../data/unidades'
-import { CATEGORIAS, ITENS, buscarItem } from '../data/cardapio'
-import { disponibilidade, TEXTO_MOTIVO } from '../domain/disponibilidade'
-import { carrinhoReducer, subtotal, quantidadeTotal } from '../domain/carrinho'
-import { dinheiro } from '../domain/formato'
-import { pontosGanhos } from '../domain/fidelidade'
-import { codigoRetirada, novoIdPedido } from '../domain/pedido'
-import { gatewayPadrao, processarPagamento } from '../domain/pagamento'
+import { useApp } from '../../estado/AppProvider'
+import { buscarUnidade, UNIDADES } from '../../dados/unidades'
+import { CATEGORIAS, ITENS, buscarItem } from '../../dados/cardapio'
+import { disponibilidade, TEXTO_MOTIVO } from '../../dominio/disponibilidade'
+import { carrinhoReducer, subtotal, quantidadeTotal } from '../../dominio/carrinho'
+import { dinheiro } from '../../core/formato'
+import { pontosGanhos } from '../../dominio/fidelidade'
+import { codigoRetirada, novoIdPedido } from '../../dominio/pedido'
+import { gatewayPadrao, processarPagamento } from '../../dominio/pagamento'
 import { useInatividade } from './useInatividade'
-import Ilustra from '../components/Ilustra'
-import FolhaItem from '../components/FolhaItem'
-import Quantidade from '../components/Quantidade'
-import TrilhaPagamento from '../components/TrilhaPagamento'
-import QrFalso from '../components/QrFalso'
-import Selo from '../components/Selo'
+import Ilustra from '../../componentes/Ilustra'
+import FolhaItem from '../../componentes/FolhaItem'
+import Quantidade from '../../componentes/Quantidade'
+import TrilhaPagamento from '../../componentes/TrilhaPagamento'
+import qrPix from '../../assets/qr-pix.png'
+import Selo from '../../componentes/Selo'
 import './totem.css'
+import { ROTAS } from '../../app/rotas'
 
-// Canal TOTEM: sem login, botões grandes, sessão apagada por inatividade.
-// O pedido vai para o mesmo "back-end" (estado global) que o app, com canal = 'totem'.
 
 const PASSOS = ['consumo', 'cardapio', 'revisao', 'identificar', 'pagamento']
 
@@ -250,7 +249,7 @@ function TelaPagamento({ pedido, cenario, despacharGlobal, aoAprovar, aoBalcao }
         </>
       ) : (
         <div className="totem-processando">
-          {metodo === 'pix' && fase === 'enviando' && <QrFalso semente={pedido.id} />}
+          {metodo === 'pix' && fase === 'enviando' && <img className="qr" src={qrPix} alt="QR Code do Pix (simulado)" />}
           {metodo === 'maquininha' && fase === 'enviando' && <p className="totem-chamada">Aproxime ou insira o cartão na maquininha ao lado</p>}
           <TrilhaPagamento fase={fase} />
           {fase === 'sem-resposta' && (
@@ -319,7 +318,7 @@ export default function Totem() {
     setPasso('inicio')
   }, [])
 
-  const { restante, continuar } = useInatividade({ ativo: passo !== 'inicio' && passo !== 'senha', aoExpirar: reiniciar })
+  const { segundosRestantes, continuar } = useInatividade({ ativo: passo !== 'inicio' && passo !== 'senha', aoExpirar: reiniciar })
 
   const fecharFolha = useCallback(() => setAberto(null), [])
 
@@ -407,13 +406,13 @@ export default function Totem() {
         />
       )}
 
-      {restante !== null && (
+      {segundosRestantes !== null && (
         <div className="fundo-modal totem-modal" role="alertdialog" aria-labelledby="inativo-titulo">
           <div className="folha folha-totem">
             <div className="folha-corpo" style={{ textAlign: 'center' }}>
               <h2 id="inativo-titulo">Ainda está aí?</h2>
               <p>Por segurança, vamos apagar este pedido e voltar ao início em</p>
-              <p className="codigo">{restante}s</p>
+              <p className="codigo">{segundosRestantes}s</p>
               <button className="botao totem-botao cheio" onClick={continuar}>
                 Continuar meu pedido
               </button>
@@ -422,7 +421,7 @@ export default function Totem() {
         </div>
       )}
 
-      <Link to="/demo" className="totem-sair">
+      <Link to={ROTAS.demo} className="totem-sair">
         sair do modo totem
       </Link>
     </div>

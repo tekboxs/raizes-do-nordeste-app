@@ -1,4 +1,4 @@
-import { ETAPAS, indiceEtapa } from '../domain/pedido'
+import { ETAPAS, indiceEtapa } from '../../../dominio/pedido'
 
 export default function LinhaDoTempo({ status }) {
   const atual = indiceEtapa(status)

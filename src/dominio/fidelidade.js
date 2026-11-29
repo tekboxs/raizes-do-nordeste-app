@@ -1,4 +1,4 @@
-import { buscarItem } from '../data/cardapio'
+import { buscarItem } from '../dados/cardapio'
 
 export const NIVEIS = [
   { nome: 'Semente', minimo: 0, beneficio: '1 ponto por real' },
@@ -16,7 +16,7 @@ export function pontosGanhos(totalPagoCentavos) {
   return Math.floor(totalPagoCentavos / 100)
 }
 
-// "acumulados" = tudo que já ganhou (não diminui ao resgatar), define o nível.
+// acumulados não diminui ao resgatar pontos; é ele que define o nível.
 export function nivel(acumulados) {
   const idx = NIVEIS.findLastIndex((n) => acumulados >= n.minimo)
   const atual = NIVEIS[idx]

@@ -1,5 +1,4 @@
-/* Canal TOTEM: tela de loja (vertical 1080x1920 ou horizontal), uso por toque, de pé, a ~60 cm.
-   Mesmo sistema visual do app, em escala maior: alvos de toque de 72px ou mais e texto maior. */
+/* Totem: uso de pé, a uns 60 cm da tela, por isso alvos de toque de 72px ou mais. */
 
 .totem {
   min-height: 100vh;
@@ -300,7 +299,6 @@
   background: var(--superficie);
   color: var(--texto);
   border-top: 1px solid var(--linha);
-  box-shadow: 0 -8px 24px rgba(28, 26, 23, 0.06);
   font-size: 22px;
   font-weight: 500;
 }
@@ -371,7 +369,7 @@
   margin: 0;
 }
 .totem-visor {
-  font-family: var(--fonte-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 36px;
   font-weight: 500;
   border: 1px solid var(--linha-forte);
@@ -405,7 +403,7 @@
 .totem-teclado .ok {
   background: var(--acento);
   border-color: var(--acento);
-  color: #fff;
+  color: var(--sobre-acento);
 }
 .totem-teclado .ok:disabled {
   background: var(--elevado);
@@ -485,7 +483,6 @@
   }
 }
 
-/* totem vertical (padrão de loja): cartões maiores, categorias em linha */
 @media (orientation: portrait) and (min-width: 700px) {
   .totem-vitrine .ilustra {
     aspect-ratio: 1;

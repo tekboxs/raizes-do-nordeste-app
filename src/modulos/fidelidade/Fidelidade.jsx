@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
-import { useApp } from '../state/AppProvider'
-import { nivel, NIVEIS, RECOMPENSAS } from '../domain/fidelidade'
-import { dataHora } from '../domain/formato'
-import { OFERTA_PERSONALIZADA } from '../data/promocoes'
+import { useApp } from '../../estado/AppProvider'
+import { nivel, NIVEIS, RECOMPENSAS } from '../../dominio/fidelidade'
+import { dataHora } from '../../core/formato'
+import { OFERTA_PERSONALIZADA } from '../../dados/promocoes'
+import { ROTAS } from '../../app/rotas'
 
 function ComoFunciona() {
   return (
@@ -20,7 +21,7 @@ function ComoFunciona() {
       <h3>Quais dados o programa usa</h3>
       <p>
         O histórico dos seus pedidos (itens, valor, data e unidade). Só isso. Idade e perfil entram apenas se você também aceitar ofertas personalizadas, em outra
-        autorização. Você pode sair do programa quando quiser em <Link to="/privacidade">Meus dados</Link>.
+        autorização. Você pode sair do programa quando quiser em <Link to={ROTAS.privacidade}>Meus dados</Link>.
       </p>
     </section>
   )
@@ -35,10 +36,10 @@ export default function Fidelidade() {
         <h1>Programa de pontos</h1>
         <p>Junte pontos a cada pedido e troque por café, descontos e mimos.</p>
         <p style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-          <Link className="botao" to="/cadastro?voltar=/fidelidade">
+          <Link className="botao" to={ROTAS.cadastro(ROTAS.fidelidade)}>
             Criar conta
           </Link>
-          <Link className="botao secundario" to="/entrar?voltar=/fidelidade">
+          <Link className="botao secundario" to={ROTAS.entrar(ROTAS.fidelidade)}>
             Já tenho conta
           </Link>
         </p>

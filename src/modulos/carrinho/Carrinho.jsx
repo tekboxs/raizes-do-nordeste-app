@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useApp } from '../state/AppProvider'
-import { useSacola } from '../state/useSacola'
-import { RECOMPENSAS, avaliarRecompensa } from '../domain/fidelidade'
-import { novoIdPedido } from '../domain/pedido'
-import { validarNome } from '../domain/validacao'
-import { LinhasSacola, Totais } from '../components/ResumoSacola'
-import Ilustra from '../components/Ilustra'
+import { useApp } from '../../estado/AppProvider'
+import { useSacola } from '../../estado/useSacola'
+import { RECOMPENSAS, avaliarRecompensa } from '../../dominio/fidelidade'
+import { novoIdPedido } from '../../dominio/pedido'
+import { validarNome } from '../../core/validacao'
+import { LinhasSacola, Totais } from '../../componentes/ResumoSacola'
+import Ilustra from '../../componentes/Ilustra'
+import { ROTAS } from '../../app/rotas'
 
 export default function Carrinho() {
   const { estado, dispatch, unidade, conta } = useApp()
@@ -66,14 +67,13 @@ export default function Carrinho() {
         pagamento: { estado: 'pendente', tentativas: [] },
       },
     })
-    navegar(`/pagamento/${id}`)
+    navegar(ROTAS.pagamento(id))
   }
 
   const bloqueado = sacola.problemas.length > 0 || !unidade
 
   return (
     <>
-      <p className="sobrelinha">Passo 3 de 4</p>
       <h1>Sua sacola</h1>
       <div className="layout-duplo">
         <div style={{ display: 'grid', gap: 20 }}>
@@ -88,7 +88,7 @@ export default function Carrinho() {
             )}
             <LinhasSacola linhas={sacola.linhas} problemas={sacola.problemas} />
             <p style={{ marginTop: 12 }}>
-              <Link to="/cardapio">+ Adicionar mais itens</Link>
+              <Link to={ROTAS.cardapio}>+ Adicionar mais itens</Link>
             </p>
           </section>
 
@@ -117,12 +117,12 @@ export default function Carrinho() {
             </h2>
             {!conta && (
               <p>
-                <Link to="/entrar?voltar=/carrinho">Entre na sua conta</Link> para usar e ganhar pontos neste pedido.
+                <Link to={ROTAS.entrar(ROTAS.carrinho)}>Entre na sua conta</Link> para usar e ganhar pontos neste pedido.
               </p>
             )}
             {conta && !consentiuFidelidade && (
               <p>
-                Você não participa do programa de fidelidade. <Link to="/fidelidade">Saiba como funciona e ative</Link>.
+                Você não participa do programa de fidelidade. <Link to={ROTAS.fidelidade}>Saiba como funciona e ative</Link>.
               </p>
             )}
             {conta && consentiuFidelidade && (
@@ -196,7 +196,7 @@ export default function Carrinho() {
           </button>
           {!conta && (
             <p style={{ marginTop: 12, fontSize: '0.92rem' }}>
-              Tem conta? <Link to="/entrar?voltar=/carrinho">Entre</Link> para ganhar pontos.
+              Tem conta? <Link to={ROTAS.entrar(ROTAS.carrinho)}>Entre</Link> para ganhar pontos.
             </p>
           )}
         </aside>

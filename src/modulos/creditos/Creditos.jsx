@@ -1,6 +1,6 @@
 // Atribuição exigida pelas licenças Creative Commons das fotos do cardápio.
-import creditos from '../data/creditos-fotos.json'
-import { buscarItem } from '../data/cardapio'
+import creditos from '../../dados/creditos-fotos.json'
+import { buscarItem } from '../../dados/cardapio'
 
 const nomeDoItem = (id) => buscarItem(id)?.nome ?? id
 

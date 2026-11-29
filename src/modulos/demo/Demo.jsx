@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
-import { useApp } from '../state/AppProvider'
-import { CENARIOS } from '../domain/pagamento'
+import { useApp } from '../../estado/AppProvider'
+import { CENARIOS } from '../../dominio/pagamento'
+import { ROTAS } from '../../app/rotas'
 
 // Painel para o avaliador reproduzir os cenários do plano de testes sem precisar de back-end.
 export default function Demo() {
@@ -67,10 +68,10 @@ export default function Demo() {
           <legend>Canais</legend>
           <p>O mesmo código atende app (celular), web (desktop) e totem.</p>
           <p style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <Link className="botao pequeno azul" to="/totem">
+            <Link className="botao pequeno azul" to={ROTAS.totem}>
               Abrir modo totem
             </Link>
-            <Link className="botao pequeno secundario" to="/cardapio">
+            <Link className="botao pequeno secundario" to={ROTAS.cardapio}>
               Voltar ao app
             </Link>
           </p>

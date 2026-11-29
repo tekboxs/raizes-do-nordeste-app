@@ -1,18 +1,19 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { useApp, useAgora } from '../state/AppProvider'
-import { codigoRetirada, ETAPAS, statusAtual } from '../domain/pedido'
-import { dinheiro, dataHora, METODOS } from '../domain/formato'
-import { pontosGanhos } from '../domain/fidelidade'
-import { buscarUnidade } from '../data/unidades'
-import { LinhasSacola } from '../components/ResumoSacola'
-import LinhaDoTempo from '../components/LinhaDoTempo'
+import { useApp, useAgora } from '../../estado/AppProvider'
+import { codigoRetirada, ETAPAS, statusAtual } from '../../dominio/pedido'
+import { dinheiro, dataHora, METODOS } from '../../core/formato'
+import { pontosGanhos } from '../../dominio/fidelidade'
+import { buscarUnidade } from '../../dados/unidades'
+import { LinhasSacola } from '../../componentes/ResumoSacola'
+import LinhaDoTempo from './componentes/LinhaDoTempo'
+import { ROTAS } from '../../app/rotas'
 
 export default function Pedido() {
   const { id } = useParams()
   const { estado, dispatch, conta } = useApp()
   const agora = useAgora(1000)
   const pedido = estado.pedidos.find((p) => p.id === id)
-  if (!pedido) return <Navigate to="/pedidos" replace />
+  if (!pedido) return <Navigate to={ROTAS.pedidos} replace />
 
   const unidade = buscarUnidade(pedido.unidadeId)
   const status = statusAtual(pedido, agora, estado.demo.velocidade)
@@ -21,7 +22,7 @@ export default function Pedido() {
 
   return (
     <>
-      <Link to="/pedidos" className="voltar">
+      <Link to={ROTAS.pedidos} className="voltar">
         ← Meus pedidos
       </Link>
       <div className="layout-duplo">
@@ -45,7 +46,7 @@ export default function Pedido() {
               ) : (
                 <>
                   <h1>Falta o pagamento</h1>
-                  <Link className="botao" to={`/pagamento/${pedido.id}`}>
+                  <Link className="botao" to={ROTAS.pagamento(pedido.id)}>
                     Pagar agora
                   </Link>
                 </>

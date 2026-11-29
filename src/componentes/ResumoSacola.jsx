@@ -1,10 +1,9 @@
-import { buscarItem } from '../data/cardapio'
-import { dinheiro } from '../domain/formato'
-import { TEXTO_MOTIVO } from '../domain/disponibilidade'
-import { useApp } from '../state/AppProvider'
+import { buscarItem } from '../dados/cardapio'
+import { dinheiro } from '../core/formato'
+import { TEXTO_MOTIVO } from '../dominio/disponibilidade'
+import { useApp } from '../estado/AppProvider'
 import Quantidade from './Quantidade'
 
-// Lista de linhas + totais. "editavel" mostra os controles de quantidade.
 export function LinhasSacola({ linhas, problemas = [], editavel = true }) {
   const { dispatch } = useApp()
   const motivoDe = (linhaId) => problemas.find((p) => p.linha.linhaId === linhaId)?.motivo

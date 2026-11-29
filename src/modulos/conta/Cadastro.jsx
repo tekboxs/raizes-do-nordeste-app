@@ -1,18 +1,16 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { useApp } from '../state/AppProvider'
-import { hashSenha } from '../state/estado'
-import { mascararTelefone, validarEmail, validarNome, validarSenha, validarTelefone } from '../domain/validacao'
+import { useApp } from '../../estado/AppProvider'
+import { hashSenha } from '../../estado/estado'
+import { mascararTelefone, validarEmail, validarNome, validarSenha, validarTelefone } from '../../core/validacao'
+import { ROTAS } from '../../app/rotas'
 
-// LGPD no cadastro:
-// - termos/política são obrigatórios (base legal: execução de contrato);
-// - fidelidade, ofertas personalizadas e marketing são opcionais, separados e DESMARCADOS por padrão;
-// - data de nascimento só é pedida se a pessoa aceitar ofertas personalizadas (minimização).
+// LGPD: só termos e política são obrigatórios; o resto começa desmarcado e o nascimento só é pedido com ofertas personalizadas.
 export default function Cadastro() {
   const { estado, dispatch } = useApp()
   const navegar = useNavigate()
   const [params] = useSearchParams()
-  const voltar = params.get('voltar') || '/cardapio'
+  const voltar = params.get('voltar') || ROTAS.cardapio
 
   const [dados, setDados] = useState({ nome: '', email: '', telefone: '', senha: '', nascimento: '' })
   const [cons, setCons] = useState({ termos: false, fidelidade: false, personalizacao: false, comunicacoes: false })
@@ -74,7 +72,7 @@ export default function Cadastro() {
         <div className="consentimento">
           <input type="checkbox" id="termos" checked={cons.termos} onChange={marcar('termos')} aria-invalid={!!erros.termos} aria-describedby="termos-dica" />
           <label htmlFor="termos">
-            Li e aceito os termos de uso e a <Link to="/politica" target="_blank">política de privacidade</Link> (obrigatório)
+            Li e aceito os termos de uso e a <Link to={ROTAS.politica} target="_blank">política de privacidade</Link> (obrigatório)
           </label>
           <p className="dica" id="termos-dica">
             {erros.termos ? <span className="erro-campo">{erros.termos}</span> : 'Necessário para criar a conta e processar seus pedidos.'}
@@ -120,7 +118,7 @@ export default function Cadastro() {
         </button>
       </form>
       <p style={{ marginTop: 20 }}>
-        Já tem conta? <Link to={`/entrar?voltar=${encodeURIComponent(voltar)}`}>Entrar</Link>
+        Já tem conta? <Link to={ROTAS.entrar(voltar)}>Entrar</Link>
       </p>
     </div>
   )

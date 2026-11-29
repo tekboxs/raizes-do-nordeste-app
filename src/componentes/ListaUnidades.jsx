@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { UNIDADES, buscarUnidade } from '../data/unidades'
-import { useApp } from '../state/AppProvider'
-import { linhasIndisponiveis } from '../domain/carrinho'
-import { buscarItem } from '../data/cardapio'
+import { UNIDADES, buscarUnidade } from '../dados/unidades'
+import { useApp } from '../estado/AppProvider'
+import { linhasIndisponiveis } from '../dominio/carrinho'
+import { buscarItem } from '../dados/cardapio'
+import { ROTAS } from '../app/rotas'
 
 const MOVIMENTO = { alto: 'Movimento alto agora', medio: 'Movimento normal' }
 
@@ -19,7 +20,7 @@ export default function ListaUnidades() {
       return
     }
     dispatch({ tipo: 'escolherUnidade', unidadeId: id })
-    navegar('/cardapio')
+    navegar(ROTAS.cardapio)
   }
 
   return (
@@ -36,7 +37,7 @@ export default function ListaUnidades() {
               className="botao pequeno"
               onClick={() => {
                 dispatch({ tipo: 'escolherUnidade', unidadeId: confirmar.unidadeId })
-                navegar('/carrinho')
+                navegar(ROTAS.carrinho)
               }}
             >
               Trocar mesmo assim
@@ -62,7 +63,6 @@ export default function ListaUnidades() {
             <span className={`movimento ${u.movimento}`}>{MOVIMENTO[u.movimento]}</span>
             <span className="selos">
               <span className="selo">{u.cozinha === 'completa' ? 'Cozinha completa' : 'Cardápio reduzido'}</span>
-              {u.origem && <span className="selo">Loja fundadora</span>}
             </span>
           </button>
         ))}

@@ -1,6 +1,5 @@
-// Estado global da aplicação (puro, sem React). Tudo é mockado e fica no navegador.
-import { carrinhoReducer } from '../domain/carrinho'
-import { pontosGanhos, RECOMPENSAS } from '../domain/fidelidade'
+import { carrinhoReducer } from '../dominio/carrinho'
+import { pontosGanhos, RECOMPENSAS } from '../dominio/fidelidade'
 
 export const CHAVE_STORAGE = 'raizes-do-nordeste:v1'
 
@@ -36,7 +35,7 @@ const CONTA_DEMO = {
 export const ESTADO_INICIAL = {
   unidadeId: null,
   carrinho: [],
-  cupom: null, // { codigo }
+  cupom: null,
   recompensaId: null,
   contas: [CONTA_DEMO],
   contaId: null,
@@ -85,7 +84,7 @@ export function reducer(estado, acao) {
         nome: acao.dados.nome.trim(),
         email: acao.dados.email.trim().toLowerCase(),
         telefone: acao.dados.telefone,
-        // minimização: data de nascimento só fica guardada se houve consentimento para ofertas personalizadas
+        // minimização (LGPD): o nascimento só serve para ofertas personalizadas
         nascimento: c.personalizacao ? acao.dados.nascimento || null : null,
         senhaHash: acao.senhaHash,
         criadoEm: em,
@@ -156,7 +155,6 @@ export function reducer(estado, acao) {
       let novo = { ...estado, pedidos: estado.pedidos.map((p) => (p.id === pedidoId ? { ...p, pagamento } : p)) }
       if (estadoPg !== 'aprovado') return novo
 
-      // pagamento aprovado: limpa carrinho do canal e credita/debita pontos
       if (pedido.canal === 'app') novo = { ...novo, carrinho: [], cupom: null, recompensaId: null }
       if (!pedido.contaId) return novo
       return atualizarConta(novo, pedido.contaId, (c) => {

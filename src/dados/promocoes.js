@@ -1,4 +1,3 @@
-// Campanhas e cupons mockados.
 export const CUPONS = {
   BEMVINDO10: {
     codigo: 'BEMVINDO10',
@@ -32,7 +31,6 @@ export const CAMPANHAS = [
   },
 ]
 
-// Campanha segmentada: só aparece para quem consentiu com ofertas personalizadas.
 export const OFERTA_PERSONALIZADA = {
   id: 'terca-do-cafe',
   titulo: 'Sua terça tem café em dobro',

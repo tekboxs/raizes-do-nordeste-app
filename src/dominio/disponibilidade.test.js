@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { disponibilidade, ehPeriodoJunino } from './disponibilidade'
-import { buscarItem } from '../data/cardapio'
-import { buscarUnidade } from '../data/unidades'
+import { buscarItem } from '../dados/cardapio'
+import { buscarUnidade } from '../dados/unidades'
 
 const novembro = new Date('2026-11-25T10:00:00')
 const junho = new Date('2026-06-20T10:00:00')

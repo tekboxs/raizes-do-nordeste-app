@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { useApp } from '../state/AppProvider'
-import { hashSenha } from '../state/estado'
-import { validarEmail } from '../domain/validacao'
+import { useApp } from '../../estado/AppProvider'
+import { hashSenha } from '../../estado/estado'
+import { validarEmail } from '../../core/validacao'
+import { ROTAS } from '../../app/rotas'
 
 export default function Entrar() {
   const { estado, dispatch } = useApp()
   const navegar = useNavigate()
   const [params] = useSearchParams()
-  const voltar = params.get('voltar') || '/cardapio'
+  const voltar = params.get('voltar') || ROTAS.cardapio
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState('')
@@ -62,7 +63,7 @@ export default function Entrar() {
         </div>
       </form>
       <p style={{ marginTop: 20 }}>
-        Primeira vez? <Link to={`/cadastro?voltar=${encodeURIComponent(voltar)}`}>Criar conta</Link>
+        Primeira vez? <Link to={ROTAS.cadastro(voltar)}>Criar conta</Link>
       </p>
     </div>
   )

@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Ilustra from './Ilustra'
 import Quantidade from './Quantidade'
-import { dinheiro } from '../domain/formato'
+import { dinheiro } from '../core/formato'
 
-// Detalhe do item + adicionar à sacola. Usado no app/web e no totem (classe extra para tamanho).
 export default function FolhaItem({ item, unidade, aoFechar, aoAdicionar, className = '' }) {
   const [qtd, setQtd] = useState(1)
   const [obs, setObs] = useState('')

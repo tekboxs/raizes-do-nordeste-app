@@ -1,7 +1,4 @@
-// Cardápio único da franquia. Preços em centavos para evitar erro de arredondamento.
-// requerCozinhaCompleta: item que só sai em unidade com cozinha completa.
-// sazonal: 'junino' = só no período de São João (junho e julho).
-// variacoes: receita que muda levemente por estado (UF).
+// Preços em centavos para não errar no arredondamento.
 export const CATEGORIAS = [
   { id: 'tapiocas', nome: 'Tapiocas' },
   { id: 'cuscuz', nome: 'Cuscuz' },

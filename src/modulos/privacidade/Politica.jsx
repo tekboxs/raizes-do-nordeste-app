@@ -1,4 +1,3 @@
-// Política de privacidade resumida, em linguagem simples (fictícia, para o protótipo).
 export default function Politica() {
   return (
     <article style={{ maxWidth: 720, margin: '0 auto' }}>

@@ -1,4 +1,3 @@
-// Mostra ao usuário em que ponto está a comunicação com o parceiro de pagamento.
 // fase: 'pronto' | 'enviando' | 'aprovado' | 'recusado' | 'indisponivel' | 'sem-resposta'
 export default function TrilhaPagamento({ fase }) {
   const enviou = fase !== 'pronto'

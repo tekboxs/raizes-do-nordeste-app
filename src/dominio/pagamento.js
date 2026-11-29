@@ -1,11 +1,4 @@
-// Parceiro de pagamento SIMULADO. A Raízes não processa pagamento: só solicita,
-// recebe a resposta, registra e atualiza o pedido. Nenhum dado de cartão sai do navegador.
-//
-// Cenários (escolhidos no painel de demonstração):
-//   aprovado     responde aprovado depois da latência
-//   recusado     responde recusado (ex.: saldo insuficiente)
-//   demora       o parceiro aprova, mas só depois do tempo limite do app
-//   indisponivel o serviço não responde (erro de rede / 503)
+// Parceiro de pagamento simulado: nenhum dado de cartão sai do navegador.
 
 export const CENARIOS = {
   aprovado: 'Aprovado',
@@ -62,7 +55,6 @@ export function criarGatewaySimulado({ latenciaMs = 1800, demoraMs = 15000 } = {
   }
 }
 
-// Lado do app: envia, espera até timeoutMs e traduz a resposta em um estado da interface.
 export async function processarPagamento({ gateway, pedido, metodo, cenario, timeoutMs = 8000 }) {
   const solicitacao = gateway
     .solicitar({ pedidoId: pedido.id, valor: pedido.total, metodo, cenario })
@@ -72,5 +64,4 @@ export async function processarPagamento({ gateway, pedido, metodo, cenario, tim
   return Promise.race([solicitacao, limite])
 }
 
-// Instância única usada pela interface (vive enquanto a aba estiver aberta).
 export const gatewayPadrao = criarGatewaySimulado()

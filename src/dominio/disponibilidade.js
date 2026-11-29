@@ -1,5 +1,3 @@
-// Regra única de disponibilidade usada por todos os canais (app, web e totem).
-// Ordem das checagens: unidade > cozinha > época > estoque. A primeira que falha é o motivo exibido.
 
 export function ehPeriodoJunino(data) {
   const mes = data.getMonth() // 0 = janeiro
