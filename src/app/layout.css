@@ -1,0 +1,132 @@
+.casca {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+}
+
+.conteudo {
+  width: 100%;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 24px var(--gutter) 48px;
+  flex: 1;
+}
+
+.faixa-prototipo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  background: var(--elevado);
+  color: var(--texto-2);
+  text-align: center;
+  font-size: 13px;
+  padding: 0 var(--gutter);
+  text-decoration: none;
+  border-bottom: 1px solid var(--linha);
+}
+.faixa-prototipo span {
+  color: var(--acento-texto);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.faixa-prototipo:hover span {
+  color: var(--acento-hover);
+}
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--fundo);
+}
+.topo-linha {
+  max-width: var(--largura);
+  height: var(--topo-h);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.marca {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  font-family: var(--fonte-display);
+  font-size: 24px;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--texto);
+  flex-shrink: 0;
+}
+.nav-desktop {
+  display: none;
+}
+
+.nav-inferior {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--superficie);
+  border-top: 1px solid var(--linha);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.nav-inferior a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--texto-3);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  position: relative;
+  transition: color 150ms var(--curva);
+}
+.nav-inferior a.active {
+  color: var(--acento);
+}
+.contador {
+  position: absolute;
+  top: 8px;
+  right: calc(50% - 20px);
+  background: var(--acento);
+  color: var(--sobre-acento);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.rodape {
+  border-top: 1px solid var(--linha);
+  padding: 24px var(--gutter);
+  font-size: 13px;
+  color: var(--texto-3);
+  text-align: center;
+}
+.rodape p {
+  margin: 0 0 8px;
+}
+.rodape a {
+  color: var(--texto-2);
+  margin: 0 8px;
+  text-decoration: none;
+}
+.rodape a:hover {
+  color: var(--texto);
+  text-decoration: underline;
+}

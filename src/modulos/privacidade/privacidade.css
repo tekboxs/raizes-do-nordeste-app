@@ -1,0 +1,38 @@
+.item-consentimento {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--linha);
+}
+.item-consentimento label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.item-consentimento p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--texto-3);
+}
+.tabela-dados {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.tabela-dados th,
+.tabela-dados td {
+  text-align: left;
+  padding: 8px 8px 8px 0;
+  border-bottom: 1px solid var(--linha);
+  vertical-align: top;
+}
+.tabela-dados th {
+  width: 38%;
+  font-weight: 500;
+  color: var(--texto-3);
+}
+.tabela-rolagem {
+  overflow-x: auto;
+}

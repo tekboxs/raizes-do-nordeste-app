@@ -1,0 +1,65 @@
+.fundo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--veu);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: aparecer 200ms var(--curva);
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+.folha {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow: auto;
+  background: var(--superficie);
+  border-radius: var(--r-painel) var(--r-painel) 0 0;
+  box-shadow: var(--sombra-flutuante);
+  animation: subir 320ms var(--curva);
+}
+.folha .ilustra {
+  height: 200px;
+}
+.folha-corpo {
+  padding: 20px var(--gutter) 24px;
+}
+.folha-corpo h2 {
+  font-size: 20px;
+}
+.folha-corpo > p {
+  color: var(--texto-2);
+}
+.folha-acoes {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+.folha-acoes .botao {
+  flex: 1;
+}
+.fechar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fundo-translucido);
+  color: var(--texto);
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: var(--sombra-p);
+  transition: background-color 150ms var(--curva);
+}
+.fechar:hover {
+  background: var(--fundo);
+}

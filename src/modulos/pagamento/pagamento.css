@@ -1,0 +1,112 @@
+.metodos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.metodos .opcao {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.parceiro {
+  border: 1px dashed color-mix(in srgb, var(--info) 45%, transparent);
+  border-radius: var(--r-cartao);
+  padding: 16px;
+  background: var(--info-suave);
+  margin: 16px 0;
+}
+.parceiro-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--info);
+  margin-bottom: 12px;
+}
+.linha-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.trilha-pagamento {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+}
+.trilha-pagamento li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding-bottom: 16px;
+  position: relative;
+}
+.trilha-pagamento li::before {
+  content: '';
+  position: absolute;
+  left: 11.5px;
+  top: 28px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--linha-forte);
+}
+.trilha-pagamento li.feito::before {
+  background: var(--ok);
+}
+.trilha-pagamento li:last-child::before {
+  display: none;
+}
+.marco {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--linha-forte);
+  background: var(--superficie);
+  color: var(--texto-3);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+.feito .marco {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--sobre-acento);
+}
+.atual .marco {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--sobre-acento);
+  box-shadow: 0 0 0 4px var(--acento-suave);
+}
+.falhou .marco {
+  background: var(--erro);
+  border-color: var(--erro);
+  color: var(--sobre-acento);
+}
+.trilha-pagamento strong {
+  display: block;
+  font-weight: 500;
+  line-height: 24px;
+}
+.trilha-pagamento small {
+  display: block;
+  color: var(--texto-3);
+  font-size: 13px;
+}
+
+.qr {
+  width: 180px;
+  height: 180px;
+  border: 1px solid var(--linha);
+  border-radius: var(--r-controle);
+  background: var(--branco);
+  padding: 12px;
+  margin: 8px 0 12px;
+}

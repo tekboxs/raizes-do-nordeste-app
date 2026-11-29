@@ -1,0 +1,313 @@
+.cabecalho-cardapio {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.cabecalho-cardapio h1 {
+  margin: 0;
+}
+.cabecalho-cardapio > p {
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 14px;
+}
+
+.abas-categorias {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 8px var(--gutter);
+  margin: 0 calc(var(--gutter) * -1) 16px;
+  scrollbar-width: none;
+  position: sticky;
+  top: var(--topo-h);
+  z-index: 10;
+  background: var(--fundo);
+  border-bottom: 1px solid var(--linha);
+}
+.abas-categorias::-webkit-scrollbar {
+  display: none;
+}
+.abas-categorias a {
+  flex-shrink: 0;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: var(--texto-2);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 150ms var(--curva), color 150ms var(--curva);
+}
+.abas-categorias a:hover {
+  background: var(--elevado);
+  color: var(--texto);
+}
+
+.layout-cardapio {
+  display: grid;
+  gap: 24px;
+}
+.secao-categoria {
+  scroll-margin-top: 120px;
+  margin-bottom: 32px;
+}
+.secao-categoria > h2 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.titulo-fome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.titulo-fome .sol {
+  color: var(--acento);
+}
+
+.pedido-andamento {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--r-cartao);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  color: var(--texto);
+  text-decoration: none;
+}
+.pedido-andamento-texto {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.pedido-andamento strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--acento-texto);
+}
+.pedido-andamento-ver {
+  color: var(--texto-2);
+  white-space: nowrap;
+}
+.pedido-andamento-trilho {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pedido-andamento-trilho::before {
+  content: '';
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--elevado-2);
+}
+.pedido-andamento-barra {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  width: calc(100% - 26px);
+  border-radius: 2px;
+  background: var(--acento);
+  transform-origin: left;
+  transition: transform 400ms var(--curva);
+}
+.pedido-andamento-mandacaru {
+  color: var(--ok);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 156px;
+  grid-auto-flow: dense;
+  gap: 10px;
+}
+.item {
+  --cat: var(--elevado);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: var(--r-cartao);
+  background: var(--cat);
+  color: var(--sobre-cat);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 150ms var(--curva), filter 150ms var(--curva);
+}
+.cat-tapiocas {
+  --cat: var(--cat-tapiocas);
+}
+.cat-cuscuz {
+  --cat: var(--cat-cuscuz);
+}
+.cat-pratos {
+  --cat: var(--cat-pratos);
+}
+.cat-bolos {
+  --cat: var(--cat-bolos);
+}
+.cat-bebidas {
+  --cat: var(--cat-bebidas);
+}
+.cat-juninos {
+  --cat: var(--cat-juninos);
+}
+.item:hover:not(.indisponivel) {
+  filter: brightness(1.08);
+}
+.item:active:not(.indisponivel) {
+  transform: scale(0.98);
+}
+.item.destaque {
+  grid-row: span 2;
+}
+/* categoria com 2 itens: os dois ficam altos, lado a lado, sem buraco */
+.bento.n-2 .item {
+  grid-row: span 2;
+}
+.item.destaque::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.09;
+  background-image: url('../../assets/azulejo.svg');
+  background-size: 48px 48px;
+}
+.item-corpo {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-shadow: var(--sombra-texto);
+}
+.item-titulo {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.item.destaque .item-titulo {
+  font-size: 20px;
+}
+.item .preco {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+.item .desc {
+  margin-top: 4px;
+  font-size: 13px;
+  opacity: 0.85;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.item-corpo .selo {
+  align-self: flex-start;
+  height: 22px;
+  margin-bottom: 4px;
+  background: var(--veu-leve);
+  color: inherit;
+}
+.item .ilustra {
+  position: absolute;
+  right: -16px;
+  bottom: -16px;
+  z-index: 0;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: var(--sombra-foto);
+}
+.item.destaque .ilustra {
+  width: 82%;
+}
+.mais-item {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+.item.indisponivel {
+  background: transparent;
+  border: 1px dashed var(--linha-forte);
+  color: var(--texto-3);
+  cursor: default;
+}
+.item.indisponivel .item-corpo {
+  text-shadow: none;
+}
+.item.indisponivel .ilustra {
+  filter: grayscale(1);
+  opacity: 0.3;
+  box-shadow: none;
+}
+.item.indisponivel .preco {
+  text-decoration: line-through;
+}
+.motivo {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto-2);
+}
+
+.lateral-carrinho {
+  display: none;
+}
+
+.barra-carrinho {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--nav-h) + 12px + env(safe-area-inset-bottom));
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 52px;
+  background: var(--texto);
+  color: var(--superficie);
+  border-radius: 14px;
+  box-shadow: var(--sombra-flutuante);
+  padding: 0 16px;
+  font-weight: 500;
+  text-decoration: none;
+  animation: subir 320ms var(--curva);
+}
+@keyframes subir {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}

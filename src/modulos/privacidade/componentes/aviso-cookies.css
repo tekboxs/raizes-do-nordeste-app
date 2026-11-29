@@ -1,0 +1,31 @@
+.aviso-cookies {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--nav-h) + 12px + env(safe-area-inset-bottom));
+  z-index: 40;
+  max-width: 440px;
+  margin: 0 auto;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--r-cartao);
+  box-shadow: var(--sombra-flutuante);
+  padding: 20px;
+  animation: subir 320ms var(--curva);
+}
+.aviso-cookies h2 {
+  font-size: 16px;
+}
+.aviso-cookies p {
+  font-size: 14px;
+  color: var(--texto-2);
+}
+.aviso-cookies .acoes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.aviso-cookies .acoes .botao {
+  flex: 1 1 160px;
+}
